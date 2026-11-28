@@ -471,7 +471,7 @@ if (songPlayer) {
         {
             datei: "song5.mp3",
             anzeige: "Illit - Its  Me",
-            akzeptiert: ["Its Me", "Illit Its Me", "It's Me]
+            akzeptiert: ["Its Me", "Illit Its Me", "It's Me"]
         },
         {
             datei: "song6.mp3",
@@ -486,7 +486,7 @@ if (songPlayer) {
         {
             datei: "song8.mp3",
             anzeige: "Niziu - Heartis",
-            akzeptiert: ["Heartis, "niziu heartis "]
+            akzeptiert: ["Heartis", "niziu heartis "]
         },
         {
             datei: "song9.mp3",
