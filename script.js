@@ -450,8 +450,8 @@ if (songPlayer) {
     const songs = [
         {
             datei: "song1.mp3",
-            anzeige: "aespa - Supernova",
-            akzeptiert: ["supernova", "aespa supernova", "aespa - supernove"]
+            anzeige: "stray kids - thunderous",
+            akzeptiert: ["thunderous", "skz thunderous", "stray kids - thunderous"]
         },
         {
             datei: "song2.mp3",
@@ -461,7 +461,7 @@ if (songPlayer) {
         {
             datei: "song3.mp3",
             anzeige: "Cravity - Awake",
-            akzeptiert: ["Awake", "Cravity awake", "cravity - awake"]
+            akzeptiert: ["awake", "Cravity awake", "cravity - awake"]
         },
         {
             datei: "song4.mp3",
