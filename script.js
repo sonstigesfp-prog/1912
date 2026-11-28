@@ -656,7 +656,37 @@ if (fdBoard) {
                 { text: "Fuchs / Waschbär", punkte: 11, akzeptiert: ["fuchs", "waschbär", "igel", "dachs"] },
                 { text: "Wolf", punkte: 7, akzeptiert: ["wolf", "wölfe"] }
             ]
-        }
+        },
+          {
+            frage: "Nenne etwas, das Kinder nicht mögen",
+            antworten: [
+                { text: "Hausarbeit", punkte: 40, akzeptiert: ["putzen", "aufräumen", "hausarbeit"] },
+                { text: "Gemüse", punkte: 27, akzeptiert: ["brokoli", "gemüse", "Karotte"] },
+                { text: "Regen", punkte: 15, akzeptiert: ["schlechtes Wetter","regen"] },
+                { text: "Schule", punkte: 11, akzeptiert: ["uni", "schule", "lernen" },
+                { text: "Hausaufgaben", punkte: 7, akzeptiert: ["aufgaben","hausaufgaben"] }
+            ]
+        },
+          {
+            frage: "Nenne eine bekannte Sportschuhemarke",
+            antworten: [
+                { text: "Nike", punkte: 35, akzeptiert: ["nike"] },
+                { text: "Adidas", punkte: 22, akzeptiert: ["adidas"] },
+                { text: "Puma", punkte: 15, akzeptiert: ["Puma"] },
+                { text: "Reebok", punkte: 8, akzeptiert: ["reebook" },
+                { text: "New Balance", punkte: 7, akzeptiert: ["new balance"] }
+            ]
+        },
+          {
+            frage: "Nenne etwas, das wir tun wenn wir traurig sind",
+            antworten: [
+                { text: "weinen", punkte: 40, akzeptiert: ["weinen", "heulen"] },
+                { text: "essen", punkte: 27, akzeptiert: ["essen", "snacken"] },
+                { text: "musik hören", punkte: 15, akzeptiert: ["musik", "musik hören"] },
+                { text: "Schlafen", punkte: 11, akzeptiert: ["schlafen", "nappen", "nickerchen" },
+                { text: "trinken", punkte: 7, akzeptiert: ["trinken"] }
+            ]
+        },
     ];
 
     let aktuelleRunde = null;
