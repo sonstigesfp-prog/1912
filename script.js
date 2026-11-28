@@ -510,7 +510,7 @@ if (songPlayer) {
         }
     ];
 
-    let aktuellerIndex = 0;
+    let aktuellerIndex = Math.floor(Math.random() * songs.length);
     let punkte = 0;
 
     const playBtn = document.getElementById('play-song-btn');
@@ -555,7 +555,10 @@ if (songPlayer) {
             statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider falsch! ❌</span> Es war <b>${s.anzeige}</b>.`;
         }
 
-        aktuellerIndex = (aktuellerIndex + 1) % songs.length;
+        let naechsterIndex;
+            do {
+                naechsterIndex = Math.floor(Math.random() * songs.length);
+                } while (naechsterIndex === aktuellerIndex && songs.length > 1);
         setTimeout(ladeSong, 2000);
     }
 
