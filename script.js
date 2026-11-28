@@ -340,8 +340,7 @@ if (doFrageEl) {
         { text: "KARD ist eine der wenigen bekannten gemischten (Co-Ed) K-Pop-Gruppen mit zwei Männern und zwei Frauen.", antwort: true },
         { text: "Das Wort 'Maknae' bezeichnet in einer K-Pop-Gruppe immer den Haupt-Tänzer.", antwort: false }, // Es bezeichnet das jüngste Mitglied
         { text: "GOT7 verließen JYP Entertainment im Jahr 2021, behielten aber alle Rechte an ihrem Gruppennamen.", antwort: true },
-        { text: "Die erste K-Pop-Gruppe der modernen Ära gilt als 'Seo Taiji and Boys' aus dem Jahr 1992.", antwort: true }
-
+        { text: "Die erste K-Pop-Gruppe der modernen Era gilt als 'Seo Taiji and Boys' aus dem Jahr 1992.", antwort: true }
        ];
 
 
