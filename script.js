@@ -486,7 +486,7 @@ if (songPlayer) {
         {
             datei: "song8.mp3",
             anzeige: "Niziu - Heartis",
-            akzeptiert: ["Heartis, "Niziu -Heartis", "niziu heartis "]
+            akzeptiert: ["Heartis, "niziu heartis "]
         },
         {
             datei: "song9.mp3",
