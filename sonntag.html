@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sonntag - Herz-Klicker</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sonntag - Guess the Song</title>
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="container">
@@ -13,24 +13,123 @@
             <li><a href="seite_2.html">⬅️ Zurück zu Mini Games</a></li>
         </ul>
     </nav>
+
     <div class="game-box">
         <h3>Guess the Song 💿</h3>
-       <details class="anleitung-box">
-    <summary>Ria erklärt. Ja Kostenlose!</summary>
-    <p> Guess the Song? Du hast 30 sek um zu erraten welcher Song es ist? Okay so es war doch viel zu einfach so i reverse the songs </p>
-</details> 
-      
-    <!-- Versteckter Audio-Player + schicker Abspiel-Button -->
-<audio id="song-player"></audio>
-<button class="game-btn" id="play-song-btn" style="width: 100%; margin: 0 0 15px 0; background: #F08080; font-weight: bold;">▶️ Song abspielen</button>
+        <details class="anleitung-box">
+            <summary>Ria erklärt. Ja Kostenlose!</summary>
+            <p>Guess the Song? Du hast 30 sek um zu erraten welcher Song es ist? Okay so es war doch viel zu einfach so i reverse the songs</p>
+        </details> 
+          
+        <!-- Audio-Player & Abspiel-Button -->
+        <audio id="song-player"></audio>
+        <button class="game-btn" id="play-song-btn" style="width: 100%; margin: 0 0 15px 0; background: #F08080; font-weight: bold;">▶️ Song abspielen</button>
 
-<!-- Eingabefeld zum Selbstschreiben -->
-<div style="display: flex; flex-direction: column; gap: 8px;">
-    <input type="text" id="song-input" placeholder="Songtitel eintippen..." autocomplete="off" style="padding: 12px; border-radius: 10px; border: none; text-align: center; font-size: 1.05rem;">
-    <button class="game-btn" id="song-check-btn" style="margin: 0; width: 100%; font-weight: bold;">Antwort prüfen</button>
+        <!-- Eingabefeld & Prüf-Button -->
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <input type="text" id="song-input" placeholder="Songtitel eintippen..." autocomplete="off" style="padding: 12px; border-radius: 10px; border: none; text-align: center; font-size: 1.05rem;">
+            <button class="game-btn" id="song-check-btn" style="margin: 0; width: 100%; font-weight: bold;">Antwort prüfen</button>
+        </div>
+
+        <!-- Ergebnisanzeige (Zwingend erforderlich!) -->
+        <div class="game-status" id="song-status">Fortschritt: 0 / 3 richtig</div>
+    </div>
 </div>
 
-</div>
-<script src="script.js"></script>
+<!-- Direktes Skript für Sonntag (blockiert nicht mehr durch andere Tage!) -->
+<script>
+    const songPlayer = document.getElementById('song-player');
+    const playBtn = document.getElementById('play-song-btn');
+    const inputEl = document.getElementById('song-input');
+    const checkBtn = document.getElementById('song-check-btn');
+    const statusEl = document.getElementById('song-status');
+
+    // Alle akzeptierten Antworten sind jetzt komplett kleingeschrieben!
+    const songs = [
+        { datei: "song1.mp3", anzeige: "Stray Kids - Thunderous", akzeptiert: ["thunderous", "skz thunderous", "stray kids - thunderous", "stray kids thunderous"] },
+        { datei: "song2.mp3", anzeige: "aespa - Supernova", akzeptiert: ["supernova", "aespa supernova", "aespa - supernova", "aespa - supernove"] },
+        { datei: "song3.mp3", anzeige: "Cravity - Awake", akzeptiert: ["awake", "cravity awake", "cravity - awake"] },
+        { datei: "song4.mp3", anzeige: "Monsta X - Rush Hour", akzeptiert: ["rush hour", "monsta x rush hour", "monstax rush hour", "monsta x - rush hour"] },
+        { datei: "song5.mp3", anzeige: "ILLIT - It's Me", akzeptiert: ["its me", "illit its me", "it's me", "illit it's me", "illit - it's me"] },
+        { datei: "song6.mp3", anzeige: "IVE - Baddie", akzeptiert: ["baddie", "ive baddie", "ive - baddie"] },
+        { datei: "song7.mp3", anzeige: "NEXZ - Saucin", akzeptiert: ["saucin", "nexz saucin", "nexz - saucin"] },
+        { datei: "song8.mp3", anzeige: "NiziU - Heartis", akzeptiert: ["heartis", "niziu heartis", "niziu - heartis"] },
+        { datei: "song9.mp3", anzeige: "BABYMONSTER - SHEESH", akzeptiert: ["sheesh", "shesh", "baby monster sheesh", "babymonster sheesh", "babymonster - sheesh"] },
+        { datei: "song10.mp3", anzeige: "TWICE - What is Love?", akzeptiert: ["what is love", "twice - what is love", "what is love?", "twice what is love"] },
+        { datei: "song11.mp3", anzeige: "Xdinary Heroes - Supernatural", akzeptiert: ["xdinary heros - supernatural", "xdinary heroes - supernatural", "xdinary heros supernatural", "xdinary heroes supernatural", "supernatural"] },
+        { datei: "song12.mp3", anzeige: "Miley Cyrus - Flowers", akzeptiert: ["flowers", "miley cyrus flowers", "miley cyrus - flowers"] }
+    ];
+
+    let aktuellerIndex = Math.floor(Math.random() * songs.length);
+    let punkte = 0;
+
+    function ladeSong() {
+        const s = songs[aktuellerIndex];
+        songPlayer.src = s.datei;
+        playBtn.innerText = "▶️ Song abspielen";
+        inputEl.value = "";
+    }
+
+    playBtn.onclick = () => {
+        if (songPlayer.paused) {
+            songPlayer.play()
+                .then(() => { playBtn.innerText = "⏸️ Pause"; })
+                .catch(() => { statusEl.innerHTML = `<span style="color:#ff4d4d;">⚠️ Datei <b>${songPlayer.getAttribute('src')}</b> fehlt auf GitHub!</span>`; });
+        } else {
+            songPlayer.pause();
+            playBtn.innerText = "▶️ Weiterhören";
+        }
+    };
+
+    // Flammen-Zähler im Speicher erhöhen
+    function flammeHinzufuegen() {
+        const heuteKey = new Date().toISOString().slice(0, 10);
+        if (localStorage.getItem('eulen_last_win') !== heuteKey) {
+            let streak = (parseInt(localStorage.getItem('eulen_streak')) || 0) + 1;
+            localStorage.setItem('eulen_streak', streak);
+            localStorage.setItem('eulen_last_win', heuteKey);
+        }
+    }
+
+    function pruefeEingabe() {
+        const tipp = inputEl.value.trim().toLowerCase();
+        if (!tipp) {
+            statusEl.innerText = "⚠️ Bitte erst einen Songtitel eintippen!";
+            return;
+        }
+
+        songPlayer.pause();
+        const s = songs[aktuellerIndex];
+
+        if (s.akzeptiert.includes(tipp)) {
+            punkte++;
+            if (punkte >= 3) {
+                statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🎉 3/3 Songs erraten! +1 Flamme! 🔥</span>`;
+                flammeHinzufuegen();
+                punkte = 0;
+            } else {
+                statusEl.innerHTML = `Richtig! Es war <b>${s.anzeige}</b> 🎶 (${punkte} / 3 geschafft)`;
+            }
+        } else {
+            statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider falsch! ❌</span> Es war <b>${s.anzeige}</b>.`;
+        }
+
+        let naechsterIndex;
+        do {
+            naechsterIndex = Math.floor(Math.random() * songs.length);
+        } while (naechsterIndex === aktuellerIndex && songs.length > 1);
+        
+        aktuellerIndex = naechsterIndex; // Diese Zeile hat vorher gefehlt!
+        setTimeout(ladeSong, 2000);
+    }
+
+    checkBtn.onclick = pruefeEingabe;
+    inputEl.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') pruefeEingabe();
+    });
+
+    ladeSong();
+</script>
 </body>
 </html>
+
