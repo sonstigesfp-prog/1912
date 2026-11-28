@@ -610,3 +610,164 @@ if (songPlayer) {
 
     ladeSong();
 }
+// ==========================================
+// EXTRA-SEITE: FAMILIEN-DUELL
+// ==========================================
+const fdBoard = document.getElementById('fd-board');
+if (fdBoard) {
+    // Hier kannst du jederzeit eigene Fragen & Top-5-Antworten (Summe = 100) ergänzen!
+    const duellFragen = [
+        {
+            frage: "Nenne etwas, das auf keiner Geburtstags-Party fehlen darf!",
+            antworten: [
+                { text: "Kuchen / Torte", punkte: 38, akzeptiert: ["kuchen", "torte", "geburtstagskuchen", "geburtstagstorte"] },
+                { text: "Musik", punkte: 24, akzeptiert: ["musik", "lieder", "songs", "playlist"] },
+                { text: "Geschenke", punkte: 18, akzeptiert: ["geschenke", "geschenk"] },
+                { text: "Getränke / Alkohol", punkte: 12, akzeptiert: ["getränke", "alkohol", "drinks", "sekt", "bier", "cocktails"] },
+                { text: "Luftballons / Deko", punkte: 8, akzeptiert: ["luftballons", "ballons", "deko", "dekoration", "kerzen"] }
+            ]
+        },
+        {
+            frage: "Nenne etwas, das man morgens als Erstes nach dem Aufwachen macht!",
+            antworten: [
+                { text: "Aufs Handy schauen", punkte: 35, akzeptiert: ["handy", "aufs handy schauen", "smartphone", "wecker", "uhrzeit", "nachrichten"] },
+                { text: "Auf die Toilette gehen", punkte: 26, akzeptiert: ["toilette", "klo", "pipi", "bad", "badezimmer"] },
+                { text: "Kaffee / Tee trinken", punkte: 19, akzeptiert: ["kaffee", "tee", "trinken", "wasser"] },
+                { text: "Zähne putzen", punkte: 12, akzeptiert: ["zähne putzen", "zähneputzen", "waschen", "duschen"] },
+                { text: "Strecken / Gähnen", punkte: 8, akzeptiert: ["strecken", "gähnen", "aufstehen", "augen öffnen"] }
+            ]
+        },
+        {
+            frage: "Nenne etwas, das man auf ein K-Pop-Konzert mitnimmt!",
+            antworten: [
+                { text: "Lightstick", punkte: 42, akzeptiert: ["lightstick", "leuchtstab", "army bomb", "nachimbong"] },
+                { text: "Handy / Powerbank", punkte: 25, akzeptiert: ["handy", "powerbank", "kamera", "smartphone"] },
+                { text: "Ticket / Ausweis", punkte: 15, akzeptiert: ["ticket", "karte", "eintrittskarte", "ausweis"] },
+                { text: "Photocards", punkte: 10, akzeptiert: ["photocards", "photocard", "fotokarten", "karten"] },
+                { text: "Banner / Plakat", punkte: 8, akzeptiert: ["banner", "plakat", "schild", "poster"] }
+            ]
+        },
+        {
+            frage: "Nenne ein Tier, das nachtaktiv ist!",
+            antworten: [
+                { text: "Eule", punkte: 40, akzeptiert: ["eule", "eulen", "uhu", "kauz"] },
+                { text: "Fledermaus", punkte: 27, akzeptiert: ["fledermaus", "fledermäuse"] },
+                { text: "Katze", punkte: 15, akzeptiert: ["katze", "katzen", "kater"] },
+                { text: "Fuchs / Waschbär", punkte: 11, akzeptiert: ["fuchs", "waschbär", "igel", "dachs"] },
+                { text: "Wolf", punkte: 7, akzeptiert: ["wolf", "wölfe"] }
+            ]
+        }
+    ];
+
+    let aktuelleRunde = null;
+    let versucheUebrig = 5;
+    let gesamtPunkte = 0;
+    let aufgedeckt = [false, false, false, false, false];
+    let rundeVorbei = false;
+
+    const frageEl = document.getElementById('fd-frage');
+    const versucheEl = document.getElementById('fd-versuche');
+    const punkteEl = document.getElementById('fd-punkte');
+    const inputEl = document.getElementById('fd-input');
+    const btnEl = document.getElementById('fd-btn');
+    const statusEl = document.getElementById('fd-status');
+
+    function starteNeueRunde() {
+        aktuelleRunde = duellFragen[Math.floor(Math.random() * duellFragen.length)];
+        versucheUebrig = 5;
+        gesamtPunkte = 0;
+        aufgedeckt = [false, false, false, false, false];
+        rundeVorbei = false;
+
+        frageEl.innerText = aktuelleRunde.frage;
+        versucheEl.innerText = `Versuche übrig: ${versucheUebrig}`;
+        punkteEl.innerText = `Punkte: 0 / 100`;
+        statusEl.innerText = "Gib deine erste Vermutung ein! 🦉";
+        inputEl.value = "";
+        inputEl.disabled = false;
+        btnEl.innerText = "Antwort loggen";
+        btnEl.onclick = pruefeDuellAntwort;
+
+        zeichneBoard(false);
+    }
+
+    function zeichneBoard(allesZeigen) {
+        fdBoard.innerHTML = aktuelleRunde.antworten.map((ant, idx) => {
+            if (aufgedeckt[idx]) {
+                return `<div class="fd-row aufgedeckt">
+                    <span>${idx + 1}. ${ant.text}</span>
+                    <span class="fd-punkte-badge">${ant.punkte}</span>
+                </div>`;
+            } else if (allesZeigen) {
+                return `<div class="fd-row verpasst">
+                    <span>${idx + 1}. ${ant.text}</span>
+                    <span class="fd-punkte-badge">${ant.punkte}</span>
+                </div>`;
+            } else {
+                return `<div class="fd-row">
+                    <span>${idx + 1}. • • • • • • • •</span>
+                    <span class="fd-punkte-badge">?</span>
+                </div>`;
+            }
+        }).join("");
+    }
+
+    function pruefeDuellAntwort() {
+        if (rundeVorbei) return;
+        const tipp = inputEl.value.trim().toLowerCase();
+        if (!tipp) return;
+
+        inputEl.value = "";
+        let trefferIndex = -1;
+
+        // Prüfen, ob die Eingabe zu einer der 5 Antworten passt
+        aktuelleRunde.antworten.forEach((ant, idx) => {
+            if (ant.akzeptiert.includes(tipp)) {
+                trefferIndex = idx;
+            }
+        });
+
+        if (trefferIndex !== -1 && aufgedeckt[trefferIndex]) {
+            statusEl.innerHTML = `⚠️ <b>${aktuelleRunde.antworten[trefferIndex].text}</b> hast du schon erraten! (Kein Versuch abgezogen)`;
+            return;
+        }
+
+        versucheUebrig--;
+        versucheEl.innerText = `Versuche übrig: ${versucheUebrig}`;
+
+        if (trefferIndex !== -1) {
+            aufgedeckt[trefferIndex] = true;
+            const gewonnenePunkte = aktuelleRunde.antworten[trefferIndex].punkte;
+            gesamtPunkte += gewonnenePunkte;
+            punkteEl.innerText = `Punkte: ${gesamtPunkte} / 100`;
+            statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">✅ Top-Antwort! +${gewonnenePunkte} Punkte!</span>`;
+            zeichneBoard(false);
+        } else {
+            statusEl.innerHTML = `<span style="color:#ff4d4d;">❌ Leider nicht unter den Top 5! (0 Punkte)</span>`;
+        }
+
+        // Prüfen, ob alle 5 erraten wurden oder die 5 Versuche vorbei sind
+        const alleErraten = aufgedeckt.every(val => val === true);
+        if (alleErraten || versucheUebrig <= 0) {
+            rundeVorbei = true;
+            inputEl.disabled = true;
+            zeichneBoard(true); // Deckt verpasste Antworten am Ende auf
+
+            if (gesamtPunkte >= 60) {
+                statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🏆 Stark! Du hast ${gesamtPunkte} von 100 Punkten erreicht! +1 Flamme! 🔥</span>`;
+                if (typeof registerDailyWin === "function") registerDailyWin();
+            } else {
+                statusEl.innerHTML = `Runde vorbei! Du hast <b>${gesamtPunkte} von 100 Punkten</b> geholt. (Ab 60 Pkt. gibt's die Flamme!)`;
+            }
+
+            btnEl.innerText = "🔄 Neue Frage spielen";
+            btnEl.onclick = starteNeueRunde;
+        }
+    }
+
+    inputEl.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') pruefeDuellAntwort();
+    });
+
+    starteNeueRunde();
+}
