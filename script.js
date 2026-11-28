@@ -461,42 +461,42 @@ if (songPlayer) {
         {
             datei: "song3.mp3",
             anzeige: "Cravity - Awake",
-            akzeptiert: ["awake", "Cravity awake", "cravity - awake"]
+            akzeptiert: ["awake", "cravity awake", "cravity - awake"]
         },
         {
             datei: "song4.mp3",
             anzeige: "Monsta X - Rush Hour",
-            akzeptiert: ["Rush hour", "Monsta x rush hour", "Monstax rush hour"]
+            akzeptiert: ["rush hour", "monsta x rush hour", "monstax rush hour"]
         },
         {
             datei: "song5.mp3",
-            anzeige: "Illit - Its  Me",
-            akzeptiert: ["Its Me", "Illit Its Me", "It's Me"]
+            anzeige: "illit - its  Me",
+            akzeptiert: ["its Me", "illit its Me", "it's Me"]
         },
         {
             datei: "song6.mp3",
             anzeige: "Ive - Baddie",
-            akzeptiert: ["baddie", "Ive baddie", "Ive - baddie"]
+            akzeptiert: ["baddie", "ive baddie", "ive - baddie"]
         },
         {
             datei: "song7.mp3",
-            anzeige: "Nexz - Saucin",
-            akzeptiert: ["Saucin", "Nexz saucin", "nexz saucin"]
+            anzeige: "nexz - saucin",
+            akzeptiert: ["saucin", "nexz saucin", "nexz saucin"]
         },
         {
             datei: "song8.mp3",
-            anzeige: "Niziu - Heartis",
-            akzeptiert: ["Heartis", "niziu heartis "]
+            anzeige: "niziu - heartis",
+            akzeptiert: ["heartis", "niziu heartis "]
         },
         {
             datei: "song9.mp3",
             anzeige: "Baby Monsters - sheesh",
-            akzeptiert: ["Sheesh", "shesh", "Baby Monster sheesh"]
+            akzeptiert: ["sheesh", "shesh", "baby monster sheesh"]
         },
         {
             datei: "song10.mp3",
             anzeige: "Twice - What is love?",
-            akzeptiert: ["What is love", "Twice - What is love", "What is love?"]
+            akzeptiert: ["what is love", "twice - what is love", "what is love?"]
         },
         {
             datei: "song11.mp3",
