@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>quiz</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Familien-Duell - Birthday Girl</title>
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="container">
@@ -13,12 +13,38 @@
             <li><a href="seite_2.html">⬅️ Zurück zu Mini Games</a></li>
         </ul>
     </nav>
+
     <div class="game-box">
-        <h3>Rias Wissenestest-</h3>
+      <h3>Battle Royal-</h3>
      <details class="anleitung-box">
         <summary>Ria erklärt. Ja Kostenlose!</summary>
         <p> Was hat die Welt an meisten zur dieser Frage geantwort. Ziel ist es so nah an die 100 Punkte zukommen. Lets goo </p>
       </details>   
+        <!-- Die aktuelle Frage -->
+        <div id="fd-frage" style="font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; background: rgba(255,255,255,0.12); padding: 12px; border-radius: 10px;">
+            Lade Frage...
+        </div>
+
+        <!-- Die 5 verdeckten Antwort-Balken -->
+        <div id="fd-board" class="fd-board"></div>
+
+        <!-- Punktestand & Restversuche -->
+        <div style="display: flex; justify-content: space-between; margin: 14px 0 8px 0; font-weight: bold; font-size: 0.95rem;">
+            <span id="fd-versuche">Versuche übrig: 5</span>
+            <span id="fd-punkte">Punkte: 0 / 100</span>
+        </div>
+
+        <!-- Eingabefeld & Button -->
+        <div id="fd-controls" style="display: flex; flex-direction: column; gap: 8px;">
+            <input type="text" id="fd-input" placeholder="Deine Antwort eintippen..." autocomplete="off" style="padding: 12px; border-radius: 10px; border: none; text-align: center; font-size: 1.05rem;">
+            <button class="game-btn" id="fd-btn" style="margin: 0; width: 100%; font-weight: bold; background: #F08080;">Antwort loggen</button>
+        </div>
+
+        <div class="game-status" id="fd-status">Viel Erfolg! 🦉</div>
+    </div>
 </div>
+
+<!-- Passe hier ggf. deinen Ordnernamen an (z. B. js/script.js): -->
+<script src="script.js"></script>
 </body>
 </html>
