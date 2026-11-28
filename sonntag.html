@@ -20,12 +20,16 @@
     <p> Guess the Song? Du hast 30 sek um zu erraten welcher Song es ist? Okay so es war doch viel zu einfach so i reverse the songs </p>
 </details> 
       
-     <!-- Versteckter Audio-Player + schicker Abspiel-Button -->
-       <!-- Eingabefeld zum Selbstschreiben -->
+    <!-- Versteckter Audio-Player + schicker Abspiel-Button -->
+<audio id="song-player"></audio>
+<button class="game-btn" id="play-song-btn" style="width: 100%; margin: 0 0 15px 0; background: #F08080; font-weight: bold;">▶️ Song abspielen</button>
+
+<!-- Eingabefeld zum Selbstschreiben -->
 <div style="display: flex; flex-direction: column; gap: 8px;">
     <input type="text" id="song-input" placeholder="Songtitel eintippen..." autocomplete="off" style="padding: 12px; border-radius: 10px; border: none; text-align: center; font-size: 1.05rem;">
     <button class="game-btn" id="song-check-btn" style="margin: 0; width: 100%; font-weight: bold;">Antwort prüfen</button>
 </div>
+
 </div>
 <script src="script.js"></script>
 </body>
