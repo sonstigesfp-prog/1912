@@ -686,7 +686,7 @@ if (fdBoard) {
                 { text: "Schlafen", punkte: 11, akzeptiert: ["schlafen", "nappen", "nickerchen" },
                 { text: "trinken", punkte: 7, akzeptiert: ["trinken"] }
             ]
-        },
+        }
     ];
 
     let aktuelleRunde = null;
