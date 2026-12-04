@@ -422,3 +422,138 @@ nav a[aria-current="page"]:hover {
     min-width: 32px;
     text-align: center;
 }
+/* =========================================
+   SCHWEINCHEN-AVATAR & KREIS-BALKEN
+   ========================================= */
+.circle-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-item small {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+/* Der runde Fortschrittsbalken */
+.stat-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    /* Füllt den Ring je nach --p (Prozent) in der Farbe --c */
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, 0.15) 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: background 0.4s ease;
+}
+
+/* Innerer dunkler Kreis, damit nur ein Ring sichtbar bleibt */
+.stat-circle::before {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #3b1c3c; /* Passt zum dunklen Glas-Ton */
+}
+
+.stat-circle span {
+    position: relative;
+    z-index: 2;
+    font-size: 1.2rem;
+}
+
+/* Die Bühne für dein Schwein (Hier später dein Bild eintragen!) */
+.pig-stage {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    margin: 0 auto 14px auto;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    /* SPÄTER HIER DEIN HINTERGRUND AKTIVIEREN:
+    background-image: url('bilder/mein_hintergrund.jpg');
+    background-size: cover;
+    background-position: center;
+    */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10px;
+    overflow: hidden;
+}
+
+.pig-character {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+    transform-origin: bottom center;
+}
+
+/* Sitz-Position wenn es schläft/müde ist */
+.pig-character.sitting {
+    transform: translateY(14px) scaleY(0.92);
+}
+
+/* Hüpf-Animation beim Spielen */
+@keyframes pigJump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+.pig-character.jumping {
+    animation: pigJump 0.5s ease;
+}
+
+.pig-cloth {
+    position: absolute;
+    top: 48px;
+    z-index: 3;
+    font-size: 2rem;
+    pointer-events: none;
+}
+
+/* Das kleine Menü unter der Bühne */
+.pig-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.menu-tab-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1 1 28%;
+}
+
+.menu-tab-btn:active {
+    transform: scale(0.95);
+}
+
+.sub-menu-box {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
