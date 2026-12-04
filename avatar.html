@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Schweinchen - Birthday Girl</title>
+    <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<div class="container">
+    <nav class="tabs">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="seite_2.html">Mini Games</a></li>
+            <li><a href="avatar.html" aria-current="page">Mein Schwein</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-box">
+        <h3>🐷 Dein Schweinchen</h3>
+        <p id="pig-status-text" style="font-size: 0.95rem; margin: 0 0 12px 0; min-height: 22px;">Oink! Schön, dass du da bist! ✨</p>
+
+        <!-- 4 RUNDE KREIS-BALKEN MIT EIGENEN FARBEN -->
+        <div class="circle-stats">
+            <!-- 1. Essen (Grün) -->
+            <div class="stat-item">
+                <div class="stat-circle" id="circle-essen" style="--p: 80; --c: #4dff88;">
+                    <span>🍎</span>
+                </div>
+                <small>Essen</small>
+            </div>
+            <!-- 2. Waschen (Hellblau) -->
+            <div class="stat-item">
+                <div class="stat-circle" id="circle-waschen" style="--p: 80; --c: #4da6ff;">
+                    <span>🫧</span>
+                </div>
+                <small>Waschen</small>
+            </div>
+            <!-- 3. Schlafen (Gelb/Gold) -->
+            <div class="stat-item">
+                <div class="stat-circle" id="circle-schlafen" style="--p: 80; --c: #ffd700;">
+                    <span>💤</span>
+                </div>
+                <small>Schlafen</small>
+            </div>
+            <!-- 4. Spielen (Rosa/Pink) -->
+            <div class="stat-item">
+                <div class="stat-circle" id="circle-spielen" style="--p: 80; --c: #ff75a0;">
+                    <span>🧶</span>
+                </div>
+                <small>Spielen</small>
+            </div>
+        </div>
+
+        <!-- BÜHNE (HIER SPÄTER DEIN HINTERGRUNDBILD IM CSS EINTRAGEN) -->
+        <div class="pig-stage" id="pig-stage">
+            <!-- Kleidung / Accessoire Ebene (kann später auch ein <img> sein) -->
+            <div id="pig-cloth" class="pig-cloth"></div>
+
+            <!-- Dein auf zwei Beinen stehendes Schweinchen -->
+            <div id="pig-character" class="pig-character">
+                <!-- Übergangs-SVG (kann später durch <img id="pig-img" src="bilder/schwein_normal.png"> ersetzt werden) -->
+                <svg id="pig-svg" viewBox="0 0 120 150" width="115" height="145">
+                    <!-- Ohren -->
+                    <ellipse cx="38" cy="24" rx="10" ry="15" transform="rotate(-25 38 24)" fill="#ff9eb5"/>
+                    <ellipse cx="82" cy="24" rx="10" ry="15" transform="rotate(25 82 24)" fill="#ff9eb5"/>
+                    <!-- Beine (auf zwei Beinen stehend) -->
+                    <rect id="leg-left" x="42" y="112" width="13" height="26" rx="6" fill="#ff9eb5"/>
+                    <rect id="leg-right" x="65" y="112" width="13" height="26" rx="6" fill="#ff9eb5"/>
+                    <!-- Arme -->
+                    <ellipse cx="26" cy="82" rx="8" ry="16" transform="rotate(20 26 82)" fill="#ff9eb5"/>
+                    <ellipse cx="94" cy="82" rx="8" ry="16" transform="rotate(-20 94 82)" fill="#ff9eb5"/>
+                    <!-- Körper -->
+                    <ellipse cx="60" cy="88" rx="30" ry="34" fill="#ffb6c1"/>
+                    <!-- Kopf -->
+                    <circle cx="60" cy="44" r="28" fill="#ffb6c1"/>
+                    <!-- Augen -->
+                    <circle id="eye-left" cx="49" cy="38" r="3.5" fill="#2b102f"/>
+                    <circle id="eye-right" cx="71" cy="38" r="3.5" fill="#2b102f"/>
+                    <!-- Steckdosen-Schnauze -->
+                    <ellipse cx="60" cy="49" rx="11" ry="8" fill="#ff85a2"/>
+                    <circle cx="56" cy="49" r="2" fill="#2b102f"/>
+                    <circle cx="64" cy="49" r="2" fill="#2b102f"/>
+                    <!-- Mund (öffnet sich beim Essen!) -->
+                    <ellipse id="pig-mouth" cx="60" cy="61" rx="5" ry="1.5" fill="#d6336c"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- KOMPAKTES AKTIONS-MENÜ (UNTEN) -->
+        <div class="pig-menu">
+            <button class="menu-tab-btn" onclick="openSubMenu('essen')">🍎 Essen</button>
+            <button class="menu-tab-btn" onclick="actionWash()">🫧 Waschen</button>
+            <button class="menu-tab-btn" onclick="actionSleep()">💤 Schlafen</button>
+            <button class="menu-tab-btn" onclick="actionPlay()">🧶 Spielen</button>
+            <button class="menu-tab-btn" onclick="openSubMenu('kleidung')">👕 Kleidung</button>
+        </div>
+
+        <!-- AUSKLAPPBARES UNTER-MENÜ FÜR ESSEN & KLEIDUNG -->
+        <div id="sub-menu-box" class="sub-menu-box" style="display: none;"></div>
+    </div>
+</div>
+
+<script src="js/avatar.js"></script>
+</body>
+</html>
