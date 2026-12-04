@@ -18,7 +18,7 @@
       <h3>Battle Royal-</h3>
      <details class="anleitung-box">
         <summary>Ria erklärt. Ja Kostenlose!</summary>
-        <p> Was hat die Welt an meisten zur dieser Frage geantwort. Ziel ist es so nah an die 100 Punkte zukommen. Lets goo </p>
+        <p> Was hat die Welt an meisten zur dieser Frage geantwort. Finde die 5 meist genannten antworten in 60 sekunden, aber actung jede anwort die nicht dabei ist zieht dir 5 sekunden ab </p>
       </details>   
         <!-- Die aktuelle Frage -->
         <div id="fd-frage" style="font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; background: rgba(255,255,255,0.12); padding: 12px; border-radius: 10px;">
@@ -28,11 +28,12 @@
         <!-- Die 5 verdeckten Antwort-Balken -->
         <div id="fd-board" class="fd-board"></div>
 
-        <!-- Punktestand & Restversuche -->
-        <div style="display: flex; justify-content: space-between; margin: 14px 0 8px 0; font-weight: bold; font-size: 0.95rem;">
-            <span id="fd-versuche">Versuche übrig: 5</span>
-            <span id="fd-punkte">Punkte: 0 / 100</span>
-        </div>
+       <!-- Punktestand & 60-Sekunden-Stoppuhr -->
+            <div style="display: flex; justify-content: space-between; margin: 14px 0 8px 0; font-weight: bold; font-size: 0.95rem;">
+                <span id="fd-timer" style="color: #ffd700;">⏳ Zeit: 60s</span>
+                <span id="fd-punkte">Punkte: 0 / 100</span>
+            </div>
+
 
         <!-- Eingabefeld & Button -->
         <div id="fd-controls" style="display: flex; flex-direction: column; gap: 8px;">
