@@ -34,12 +34,12 @@ if (datetimeEl) {
     }
 
     const sprueche = [
-        "Montag = Arbeitszeitbetrug.  ",
-        "Neuer Tag, neue Chancen. Lass uns durchstarten! 💪",
+        "Wenn die Haltelinie..ach keine Ahnung was er sagen wollte.  ",
+        "Montag = Arbeitszeitsbetrugtag! 💪",
         "Der zweite Schritt ist getan. Du bist auf dem richtigen Weg! ✨",
         "Revolution Day! Time to take over the world🎉",
         "Das Wochenende ist schon in Sicht, bleib dran! ☕",
-        "Fast geschafft! Hab einen großartigen Start ins Wochenende! 🥂",
+        "Hoch die Hände, Wochenende",
         "Genieße deinen Tag und mach das, was dich glücklich macht! ☀️"
     ];
 
@@ -733,7 +733,7 @@ if (fdBoard) {
                 { text: "BLACKPINK", punkte: 40, akzeptiert: ["blackpink", "black pink", "bp"] },
                 { text: "TWICE", punkte: 25, akzeptiert: ["twice"] },
                 { text: "aespa", punkte: 15, akzeptiert: ["aespa"] },
-                { text: "IVE / NewJeans", punkte: 12, akzeptiert: ["ive"] },
+                { text: "IVE", punkte: 12, akzeptiert: ["ive"] },
                 { text: "Red Velvet", punkte: 8, akzeptiert: ["red velvet", "rv"] }
             ]
         },
