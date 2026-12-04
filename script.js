@@ -860,36 +860,84 @@ if (fdBoard) {
         }
     ];
 
-    let aktuelleRunde = null;
-    let versucheUebrig = 5;
+      let aktuelleRunde = null;
+    let zeitUebrig = 60;
+    let timerInterval = null;
     let gesamtPunkte = 0;
     let aufgedeckt = [false, false, false, false, false];
     let rundeVorbei = false;
 
     const frageEl = document.getElementById('fd-frage');
-    const versucheEl = document.getElementById('fd-versuche');
+    const timerEl = document.getElementById('fd-timer');
     const punkteEl = document.getElementById('fd-punkte');
     const inputEl = document.getElementById('fd-input');
     const btnEl = document.getElementById('fd-btn');
     const statusEl = document.getElementById('fd-status');
 
     function starteNeueRunde() {
-        aktuelleRunde = duellFragen[Math.floor(Math.random() * duellFragen.length)];
-        versucheUebrig = 5;
+        // Alten Timer stoppen, falls noch einer läuft
+        clearInterval(timerInterval);
+
+        let neueRunde;
+        do {
+            neueRunde = duellFragen[Math.floor(Math.random() * duellFragen.length)];
+        } while (neueRunde === aktuelleRunde && duellFragen.length > 1);
+        aktuelleRunde = neueRunde;
+
+        zeitUebrig = 60;
         gesamtPunkte = 0;
         aufgedeckt = [false, false, false, false, false];
         rundeVorbei = false;
 
         frageEl.innerText = aktuelleRunde.frage;
-        versucheEl.innerText = `Versuche übrig: ${versucheUebrig}`;
+        if (timerEl) {
+            timerEl.innerText = `⏳ Zeit: 60s`;
+            timerEl.style.color = "#ffd700";
+        }
         punkteEl.innerText = `Punkte: 0 / 100`;
-        statusEl.innerText = "Gib deine erste Vermutung ein! 🦉";
+        statusEl.innerText = "Die Uhr läuft! Gib deine Antwort ein! 🦉";
         inputEl.value = "";
         inputEl.disabled = false;
         btnEl.innerText = "Antwort loggen";
         btnEl.onclick = pruefeDuellAntwort;
 
         zeichneBoard(false);
+
+        // 60-Sekunden-Countdown starten
+        timerInterval = setInterval(() => {
+            zeitUebrig--;
+            updateTimerUI();
+
+            if (zeitUebrig <= 0) {
+                beendeRunde("⏰ Die Zeit ist abgelaufen!");
+            }
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        if (!timerEl) return;
+        const anzeigeZeit = Math.max(0, zeitUebrig);
+        timerEl.innerText = `⏳ Zeit: ${anzeigeZeit}s`;
+        // Färbt die Uhr rot, wenn unter 15 Sekunden übrig sind
+        timerEl.style.color = anzeigeZeit <= 15 ? "#ff4d4d" : "#ffd700";
+    }
+
+    function beendeRunde(grundText) {
+        if (rundeVorbei) return;
+        rundeVorbei = true;
+        clearInterval(timerInterval);
+        inputEl.disabled = true;
+        zeichneBoard(true); // Deckt alle fehlenden Antworten auf
+
+        if (gesamtPunkte >= 60) {
+            statusEl.innerHTML = `${grundText}<br><span style="color:#4dff88; font-weight:bold;">🏆 Stark! Du hast ${gesamtPunkte} von 100 Punkten geholt! +1 Flamme! 🔥</span>`;
+            if (typeof registerDailyWin === "function") registerDailyWin();
+        } else {
+            statusEl.innerHTML = `${grundText}<br>Du hast <b>${gesamtPunkte} von 100 Punkten</b> geholt. (Ab 60 Pkt. gibt's die Flamme!)`;
+        }
+
+        btnEl.innerText = "🔄 Neue Frage spielen";
+        btnEl.onclick = starteNeueRunde;
     }
 
     function zeichneBoard(allesZeigen) {
@@ -921,7 +969,6 @@ if (fdBoard) {
         inputEl.value = "";
         let trefferIndex = -1;
 
-        // Prüfen, ob die Eingabe zu einer der 5 Antworten passt
         aktuelleRunde.antworten.forEach((ant, idx) => {
             if (ant.akzeptiert.includes(tipp)) {
                 trefferIndex = idx;
@@ -929,12 +976,9 @@ if (fdBoard) {
         });
 
         if (trefferIndex !== -1 && aufgedeckt[trefferIndex]) {
-            statusEl.innerHTML = `⚠️ <b>${aktuelleRunde.antworten[trefferIndex].text}</b> hast du schon erraten! (Kein Versuch abgezogen)`;
+            statusEl.innerHTML = `⚠️ <b>${aktuelleRunde.antworten[trefferIndex].text}</b> hast du schon! (Keine Zeitstrafe)`;
             return;
         }
-
-        versucheUebrig--;
-        versucheEl.innerText = `Versuche übrig: ${versucheUebrig}`;
 
         if (trefferIndex !== -1) {
             aufgedeckt[trefferIndex] = true;
@@ -943,26 +987,20 @@ if (fdBoard) {
             punkteEl.innerText = `Punkte: ${gesamtPunkte} / 100`;
             statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">✅ Top-Antwort! +${gewonnenePunkte} Punkte!</span>`;
             zeichneBoard(false);
-        } else {
-            statusEl.innerHTML = `<span style="color:#ff4d4d;">❌ Leider nicht unter den Top 5! (0 Punkte)</span>`;
-        }
 
-        // Prüfen, ob alle 5 erraten wurden oder die 5 Versuche vorbei sind
-        const alleErraten = aufgedeckt.every(val => val === true);
-        if (alleErraten || versucheUebrig <= 0) {
-            rundeVorbei = true;
-            inputEl.disabled = true;
-            zeichneBoard(true); // Deckt verpasste Antworten am Ende auf
-
-            if (gesamtPunkte >= 60) {
-                statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🏆 Stark! Du hast ${gesamtPunkte} von 100 Punkten erreicht! +1 Flamme! 🔥</span>`;
-                if (typeof registerDailyWin === "function") registerDailyWin();
-            } else {
-                statusEl.innerHTML = `Runde vorbei! Du hast <b>${gesamtPunkte} von 100 Punkten</b> geholt. (Ab 60 Pkt. gibt's die Flamme!)`;
+            // Wenn alle 5 erraten wurden, Runde sofort gewinnen
+            if (aufgedeckt.every(val => val === true)) {
+                beendeRunde(`🎉 Alle 5 Antworten in Rekordzeit gefunden!`);
             }
+        } else {
+            // 5 Sekunden Zeitstrafe bei falscher Antwort!
+            zeitUebrig -= 5;
+            updateTimerUI();
+            statusEl.innerHTML = `<span style="color:#ff4d4d; font-weight:bold;">❌ Falsch! -5 Sekunden Strafe! ⏳</span>`;
 
-            btnEl.innerText = "🔄 Neue Frage spielen";
-            btnEl.onclick = starteNeueRunde;
+            if (zeitUebrig <= 0) {
+                beendeRunde("⏰ Durch die Zeitstrafe ist die Zeit abgelaufen!");
+            }
         }
     }
 
