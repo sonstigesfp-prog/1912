@@ -1,64 +1,126 @@
+html
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIni Games</title>
-    <link rel="stylesheet" href="style.css">
-
+    <title>Mini Games - Birthday Girl</title>
+    <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
-  
 <div class="container">
-  <!-- DEINE NAVIGATION -->
+    <!-- HAUPT-NAVIGATION -->
     <nav class="tabs">
         <ul>
-            <li><a href="index.html" class="seite-1" aria-current="page">Home</a></li>
-            <li><a href="seite_2.html" class="seite-2">Mini Games</a></li>
-            <li><a href="avatar.html" class="avatar">Mein Persönlicher avatar</a></li>
+            <li><a href="index.html" class="seite-1">Home</a></li>
+            <li><a href="seite_2.html" class="seite-2" aria-current="page">Mini Games</a></li>
         </ul>
     </nav>
-  
 
-<section>
-    <h2> MINI GAMES </h2>
+    <!-- SIEGESSERIE & GEHEIM-SPIEL --> 
+    <div class="streak-box">
+        <div class="streak-header">
+            <span>🔥 Daily-Flammen</span>
+            <span id="streak-count">0 / 7 Tage</span>
+        </div>
+        
+        <div class="streak-dots" id="streak-dots">
+            <span class="kreis"></span>
+            <span class="kreis"></span>
+            <span class="kreis"></span>
+            <span class="kreis"></span>
+            <span class="kreis"></span>
+            <span class="kreis"></span>
+            <span class="kreis"></span>
+        </div>
+
+        <button id="secret-btn" disabled>🔒 Geheim-Spiel (7 Flammen nötig)</button>
+        <div id="secret-game-area"></div>
+    </div>
+
+    <!-- BEREICH 1: SCROLLBARER REITER FÜR DIE 7 DAILY GAMES (1x PRO TAG) -->
+    <div style="text-align: left; margin-top: 20px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 1.1rem;">📅 Daily Games (1x pro Tag)</h3>
+        <p style="font-size: 0.85rem; opacity: 0.8; margin: 0 0 10px 0;">Wische nach rechts für alle 7 Spiele & sammle Flammen! 👉</p>
+        
+        <div class="daily-scroll-container" id="daily-games-list">
+            <a href="montag.html" class="daily-card" data-game="montag">
+                <span class="daily-emoji">🧮</span>
+                <strong>Montag</strong>
+                <small>Mathe-Sprint</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+            <a href="dienstag.html" class="daily-card" data-game="dienstag">
+                <span class="daily-emoji">🎨</span>
+                <strong>Dienstag</strong>
+                <small>Farb-Check</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+            <a href="mittwoch.html" class="daily-card" data-game="mittwoch">
+                <span class="daily-emoji">🔢</span>
+                <strong>Mittwoch</strong>
+                <small>Zahlen-Wordle</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+            <a href="donnerstag.html" class="daily-card" data-game="donnerstag">
+                <span class="daily-emoji">🦉</span>
+                <strong>Donnerstag</strong>
+                <small>K-Pop Quiz</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+            <a href="freitag.html" class="daily-card" data-game="freitag">
+                <span class="daily-emoji">✌️</span>
+                <strong>Freitag</strong>
+                <small>Eulen-Duell</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+            <a href="samstag.html" class="daily-card" data-game="samstag">
+                <span class="daily-emoji">🟩</span>
+                <strong>Samstag</strong>
+                <small>Eulen-Wordle</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+            <a href="sonntag.html" class="daily-card" data-game="sonntag">
+                <span class="daily-emoji">💿</span>
+                <strong>Sonntag</strong>
+                <small>Guess the Song</small>
+                <span class="daily-badge">Offen</span>
+            </a>
+        </div>
+    </div>
+
     <hr class="trennlinie">
-    <p> Daily mini Games: Spiele 7 Mal in folge und schalte das geheim spiel frei </p>    
-</section>
-                   <!-- Standpunkt--> 
-  <div class="streak-box">
-    <div class="streak-header">
-        <span>Siegesserie</span>
-        <span id="streak-count">0 / 7 Tage</span>
-    </div>
-    
-    <div class="streak-dots" id="streak-dots">
-        <span class="kreis"></span>
-        <span class="kreis"></span>
-        <span class="kreis"></span>
-        <span class="kreis"></span>
-        <span class="kreis"></span>
-        <span class="kreis"></span>
-        <span class="kreis"></span>
+
+    <!-- BEREICH 2: UNENDLICH SPIELBARE SPIELE -->
+    <div style="text-align: left;">
+        <h3 style="margin: 0 0 4px 0; font-size: 1.1rem;">♾️ Free Play (Unendlich spielbar)</h3>
+        <p style="font-size: 0.85rem; opacity: 0.8; margin: 0 0 12px 0;">Spiele diese Games so oft du willst!</p>
+
+        <div class="freeplay-grid">
+            <a href="familienduell.html" class="freeplay-card">
+                <span style="font-size: 1.6rem;">🏆</span>
+                <div>
+                    <strong>Familien-Duell</strong>
+                    <small style="display: block; opacity: 0.8;">60 Sek. Top-Antworten finden</small>
+                </div>
+            </a>
+
+            <!-- Hier kannst du dein Pixel-Karten-Spiel oder weitere Games verlinken -->
+            <a href="karte.html" class="freeplay-card">
+                <span style="font-size: 1.6rem;">🗺️</span>
+                <div>
+                    <strong>Pixel-Abenteuer</strong>
+                    <small style="display: block; opacity: 0.8;">Erkunde die kleine Welt</small>
+                </div>
+            </a>
+        </div>
     </div>
 
-    <button id="secret-btn" disabled>🔒 Geheim-Spiel (7 Tage nötig. noch nicht verfügug paar Bald start klar)</button>
-     <div id="secret-game-area"></div>
-    </div>
-
-   <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-        <a href="montag.html" class="game-btn" style="text-decoration: none;">Mathe-Sprint 🧮</a>
-        <a href="dienstag.html" class="game-btn" style="text-decoration: none;">Farb-Check 🎨</a>
-        <a href="mittwoch.html" class="game-btn" style="text-decoration: none;">Zahlenraten 🔢</a>
-        <a href="donnerstag.html" class="game-btn" style="text-decoration: none;">Rias Wissenestest ⚡</a>
-        <a href="freitag.html" class="game-btn" style="text-decoration: none;">schere stein papier ✌️</a>
-        <a href="samstag.html" class="game-btn" style="text-decoration: none;" > Eulen - Wordle 🦉</a>
-        <a href="sonntag.html" class="game-btn" style="text-decoration: none;">Guess the Song 💿</a>
-       <a href="extra.html" class="game-btn" style="text-decoration: none;">Familienduell</a>
-    </div>
 </div>
 
+<!-- Passe hier ggf. deinen Ordnernamen an (z. B. js/script.js) -->
 <script src="script.js"></script>
 </body>
 </html>
+     
