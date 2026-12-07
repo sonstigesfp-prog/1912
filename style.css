@@ -422,138 +422,109 @@ nav a[aria-current="page"]:hover {
     min-width: 32px;
     text-align: center;
 }
-/* =========================================
-   SCHWEINCHEN-AVATAR & KREIS-BALKEN
+* =========================================
+   SEITE 2: SCROLLBARER DAILY-REITER & FREE PLAY
    ========================================= */
-.circle-stats {
+.daily-scroll-container {
     display: flex;
-    justify-content: space-around;
-    margin-bottom: 15px;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 4px 2px 12px 2px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; /* Butterweiches Wischen am iPhone/Android */
 }
 
-.stat-item {
+/* Schmale, dezente Scrollbar */
+.daily-scroll-container::-webkit-scrollbar {
+    height: 5px;
+}
+.daily-scroll-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+}
+
+.daily-card {
+    flex: 0 0 115px; /* Feste Kartenbreite für horizontales Scrollen */
+    scroll-snap-align: start;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
+    transition: transform 0.2s, background 0.2s;
 }
 
-.stat-item small {
-    font-size: 0.75rem;
-    opacity: 0.9;
-}
-
-/* Der runde Fortschrittsbalken */
-.stat-circle {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    /* Füllt den Ring je nach --p (Prozent) in der Farbe --c */
-    background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, 0.15) 0);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    transition: background 0.4s ease;
-}
-
-/* Innerer dunkler Kreis, damit nur ein Ring sichtbar bleibt */
-.stat-circle::before {
-    content: "";
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #3b1c3c; /* Passt zum dunklen Glas-Ton */
-}
-
-.stat-circle span {
-    position: relative;
-    z-index: 2;
-    font-size: 1.2rem;
-}
-
-/* Die Bühne für dein Schwein (Hier später dein Bild eintragen!) */
-.pig-stage {
-    position: relative;
-    width: 100%;
-    height: 230px;
-    margin: 0 auto 14px auto;
-    border-radius: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.08);
-    /* SPÄTER HIER DEIN HINTERGRUND AKTIVIEREN:
-    background-image: url('bilder/mein_hintergrund.jpg');
-    background-size: cover;
-    background-position: center;
-    */
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    padding-bottom: 10px;
-    overflow: hidden;
-}
-
-.pig-character {
-    position: relative;
-    z-index: 2;
-    transition: transform 0.3s ease;
-    transform-origin: bottom center;
-}
-
-/* Sitz-Position wenn es schläft/müde ist */
-.pig-character.sitting {
-    transform: translateY(14px) scaleY(0.92);
-}
-
-/* Hüpf-Animation beim Spielen */
-@keyframes pigJump {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-}
-.pig-character.jumping {
-    animation: pigJump 0.5s ease;
-}
-
-.pig-cloth {
-    position: absolute;
-    top: 48px;
-    z-index: 3;
-    font-size: 2rem;
-    pointer-events: none;
-}
-
-/* Das kleine Menü unter der Bühne */
-.pig-menu {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-}
-
-.menu-tab-btn {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    padding: 8px 10px;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    cursor: pointer;
-    flex: 1 1 28%;
-}
-
-.menu-tab-btn:active {
+.daily-card:active {
     transform: scale(0.95);
 }
 
-.sub-menu-box {
-    margin-top: 10px;
-    padding: 10px;
+.daily-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 2px;
+}
+
+.daily-card strong {
+    font-size: 0.95rem;
+}
+
+.daily-card small {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+.daily-badge {
+    margin-top: 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* GESPERRTER ZUSTAND (WENN HEUTE SCHON GESPIELT) */
+.daily-card.gesperrt {
     background: rgba(0, 0, 0, 0.25);
-    border-radius: 10px;
+    border-color: rgba(77, 255, 136, 0.4);
+    opacity: 0.65;
+    pointer-events: none; /* Sperrt den Klick bis morgen! */
+    cursor: default;
+}
+
+.daily-card.gesperrt .daily-badge {
+    background: #2a9d8f;
+    color: #fff;
+}
+
+/* FREE-PLAY BEREICH DARUNTER */
+.freeplay-grid {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.freeplay-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.freeplay-card:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.freeplay-card:active {
+    transform: scale(0.98);
 }
