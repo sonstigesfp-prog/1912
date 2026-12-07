@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="style.css?v=4">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Girl</title>   
+</head>
+<body>
+
+<div class="container">
+    <!-- DEINE NAVIGATION -->
+    <nav class="tabs">
+        <ul>
+            <li><a href="index.html" class="seite-1" aria-current="page">Home</a></li>
+            <li><a href="seite_2.html" class="seite-2">Mini Games</a></li>
+        </ul>
+    </nav>
+	
+    <!-- EULE & WELCOME / 1912 -->
+    <div class="eule-wrapper">
+        <span id="welcome-text">Welcome</span>
+        <img class="eule-gif" src="https://pinimg.com" alt="Fliegende Pixel-Eule">
+    </div>
+
+    <!-- DATUM, UHRZEIT & TAGESGRUSS -->
+    <h2 id="datetime">Lade Datum...</h2>
+    <p id="tagesgruss" style="margin: 4px 0 0 0; font-size: 0.95rem; opacity: 0.85;"></p>
+    
+    <hr class="trennlinie">
+    
+    <!-- SPRUCH DES TAGES -->
+    <p id="quote">Lade Spruch des Tages...</p>
+
+    <hr class="trennlinie">
+
+    <!-- INTERAKTIVER GEBURTSTAGS-GUTSCHEIN -->
+    <div class="game-box" style="margin-top: 10px;">
+        <button class="game-btn" id="geschenk-btn" style="width: 100%; margin: 0; font-weight: bold;">🎁 Kleine Überraschung öffnen</button>
+        <p id="geschenk-text" style="display: none; margin: 8px 0 0 0; font-weight: 600; color: #ffd700; line-height: 1.4;">
+            🎉 Gutschein für ein gemeinsames Essen deiner Wahl! 🍝🥂
+        </p>
+    </div>
+
+    <!-- COUNTDOWN & AKTUELLER SPIEL-FORTSCHRITT -->
+    <div style="margin-top: 18px; font-size: 0.9rem; opacity: 0.9; display: flex; flex-direction: column; gap: 6px;">
+        <span id="countdown-1912">⏳ Berechne Countdown...</span>
+        <span id="home-streak-info">🔥 Spiel-Serie: 0 / 7 Flammen</span>
+    </div>
+</div>
+ 
+<!-- Passe hier ggf. deinen Ordnernamen an (z. B. js/script.js) -->
+<script src="script.js"></script>
+</body>
+</html>
