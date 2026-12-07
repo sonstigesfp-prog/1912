@@ -100,18 +100,50 @@ function updateStreakUI() {
     }
 }
 
-function registerDailyWin() {
-    if (lastWinDate !== heuteKey) {
-        streak += 1;
-        lastWinDate = heuteKey;
+const heuteDatum = new Date().toISOString().slice(0, 10);
+
+// Lädt die Liste der Spiele, die HEUTE schon gewonnen wurden
+let erledigteSpieleHeute = JSON.parse(localStorage.getItem('daily_done_' + heuteDatum)) || [];
+
+// Markiert bereits gespielte Karten auf seite_2.html als gesperrt
+function updateDailyCardsUI() {
+    const karten = document.querySelectorAll('.daily-card');
+    karten.forEach(karte => {
+        const spielName = karte.getAttribute('data-game');
+        if (erledigteSpieleHeute.includes(spielName)) {
+            karte.classList.add('gesperrt');
+            const badge = karte.querySelector('.daily-badge');
+            if (badge) badge.innerText = "✅ Erledigt";
+        }
+    });
+}
+
+// Diese Funktion wird aufgerufen, wenn ein Daily-Spiel gewonnen wurde
+function registerDailyWin(spielId) {
+    // Ermittelt automatisch den Seitennamen (z.B. "montag"), falls keine ID übergeben wurde
+    if (!spielId) {
+        const pfad = window.location.pathname.toLowerCase();
+        const tage = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
+        spielId = tage.find(tag => pfad.includes(tag)) || "daily";
+    }
+
+    // Nur zählen und Flamme geben, wenn dieses Spiel heute noch nicht gewonnen wurde!
+    if (!erledigteSpieleHeute.includes(spielId)) {
+        erledigteSpieleHeute.push(spielId);
+        localStorage.setItem('daily_done_' + heuteDatum, JSON.stringify(erledigteSpieleHeute));
+
+        let streak = (parseInt(localStorage.getItem('eulen_streak')) || 0) + 1;
         localStorage.setItem('eulen_streak', streak);
-        localStorage.setItem('eulen_last_win', heuteKey);
-        updateStreakUI();
+        
+        if (typeof updateStreakUI === "function") updateStreakUI();
 
         if (streak === 7) {
-            alert("🔥 Wahnsinn! 7 Flammen gesammelt! Das Geheim-Spiel ist jetzt frei!");
+            alert("🔥 Wahnsinn! 7 Flammen gesammelt! Das Geheim-Spiel auf der Übersicht ist jetzt frei!");
         }
     }
+}
+
+updateDailyCardsUI();
 }
 
 updateStreakUI();
