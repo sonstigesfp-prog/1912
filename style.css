@@ -528,3 +528,21 @@ nav a[aria-current="page"]:hover {
 .freeplay-card:active {
     transform: scale(0.98);
 }
+/* Erzwingt nebeneinander liegende, horizontal scrollbare Karten */
+.daily-scroll-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 4px 2px 12px 2px !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+.daily-card {
+    flex: 0 0 115px !important;
+    min-width: 115px !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
