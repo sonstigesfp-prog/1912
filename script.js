@@ -144,7 +144,6 @@ function registerDailyWin(spielId) {
 }
 
 updateDailyCardsUI();
-}
 
 updateStreakUI();
 
