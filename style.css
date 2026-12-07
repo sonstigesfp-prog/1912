@@ -142,6 +142,112 @@ nav a[aria-current="page"]:hover {
     margin: 0;
     opacity: 0.95;
 }
+* =========================================
+   SEITE 2: SCROLLBARER DAILY-REITER & FREE PLAY
+   ========================================= */
+.daily-scroll-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 4px 2px 12px 2px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; /* Butterweiches Wischen am iPhone/Android */
+}
+
+/* Schmale, dezente Scrollbar */
+.daily-scroll-container::-webkit-scrollbar {
+    height: 5px;
+}
+.daily-scroll-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+}
+
+.daily-card {
+    flex: 0 0 115px; /* Feste Kartenbreite für horizontales Scrollen */
+    scroll-snap-align: start;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.daily-card:active {
+    transform: scale(0.95);
+}
+
+.daily-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 2px;
+}
+
+.daily-card strong {
+    font-size: 0.95rem;
+}
+
+.daily-card small {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+.daily-badge {
+    margin-top: 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* GESPERRTER ZUSTAND (WENN HEUTE SCHON GESPIELT) */
+.daily-card.gesperrt {
+    background: rgba(0, 0, 0, 0.25);
+    border-color: rgba(77, 255, 136, 0.4);
+    opacity: 0.65;
+    pointer-events: none; /* Sperrt den Klick bis morgen! */
+    cursor: default;
+}
+
+.daily-card.gesperrt .daily-badge {
+    background: #2a9d8f;
+    color: #fff;
+}
+
+/* FREE-PLAY BEREICH DARUNTER */
+.freeplay-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.freeplay-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.freeplay-card:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.freeplay-card:active {
+    transform: scale(0.98);
+}
 
 /* =========================================
    MINI-GAMES & 7-TAGE-SIEGESSERIE
@@ -421,128 +527,4 @@ nav a[aria-current="page"]:hover {
     border-radius: 6px;
     min-width: 32px;
     text-align: center;
-}
-* =========================================
-   SEITE 2: SCROLLBARER DAILY-REITER & FREE PLAY
-   ========================================= */
-.daily-scroll-container {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    padding: 4px 2px 12px 2px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch; /* Butterweiches Wischen am iPhone/Android */
-}
-
-/* Schmale, dezente Scrollbar */
-.daily-scroll-container::-webkit-scrollbar {
-    height: 5px;
-}
-.daily-scroll-container::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.35);
-    border-radius: 10px;
-}
-
-.daily-card {
-    flex: 0 0 115px; /* Feste Kartenbreite für horizontales Scrollen */
-    scroll-snap-align: start;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 14px;
-    padding: 14px 10px;
-    text-align: center;
-    text-decoration: none;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    transition: transform 0.2s, background 0.2s;
-}
-
-.daily-card:active {
-    transform: scale(0.95);
-}
-
-.daily-emoji {
-    font-size: 1.8rem;
-    margin-bottom: 2px;
-}
-
-.daily-card strong {
-    font-size: 0.95rem;
-}
-
-.daily-card small {
-    font-size: 0.75rem;
-    opacity: 0.85;
-}
-
-.daily-badge {
-    margin-top: 6px;
-    font-size: 0.7rem;
-    font-weight: bold;
-    padding: 3px 8px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.25);
-}
-
-/* GESPERRTER ZUSTAND (WENN HEUTE SCHON GESPIELT) */
-.daily-card.gesperrt {
-    background: rgba(0, 0, 0, 0.25);
-    border-color: rgba(77, 255, 136, 0.4);
-    opacity: 0.65;
-    pointer-events: none; /* Sperrt den Klick bis morgen! */
-    cursor: default;
-}
-
-.daily-card.gesperrt .daily-badge {
-    background: #2a9d8f;
-    color: #fff;
-}
-
-/* FREE-PLAY BEREICH DARUNTER */
-.freeplay-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.freeplay-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 12px;
-    padding: 12px 15px;
-    text-decoration: none;
-    color: #fff;
-    transition: background 0.2s, transform 0.1s;
-}
-
-.freeplay-card:hover {
-    background: rgba(255, 255, 255, 0.24);
-}
-
-.freeplay-card:active {
-    transform: scale(0.98);
-}
-/* Erzwingt nebeneinander liegende, horizontal scrollbare Karten */
-.daily-scroll-container {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    gap: 12px !important;
-    width: 100% !important;
-    padding: 4px 2px 12px 2px !important;
-    -webkit-overflow-scrolling: touch !important;
-}
-
-.daily-card {
-    flex: 0 0 115px !important;
-    min-width: 115px !important;
-    display: flex !important;
-    flex-direction: column !important;
 }
