@@ -673,7 +673,7 @@ if (fdBoard) {
             antworten: [
                 { text: "Lightstick", punkte: 42, akzeptiert: ["lightstick", "leuchtstab", "army bomb", "nachimbong"] },
                 { text: "Handy / Powerbank", punkte: 25, akzeptiert: ["handy", "powerbank", "kamera", "smartphone"] },
-                { text: "Ticket / Ausweis", punkte: 15, akzeptiert: ["ticket", "karte", "eintrittskarte", "ausweis"] },
+                { text: "Ticket / Ausweis", punkte: 15, akzeptiert: ["ticket","tickets", "karte", "eintrittskarte", "ausweis"] },
                 { text: "Photocards", punkte: 10, akzeptiert: ["photocards", "photocard", "fotokarten", "karten"] },
                 { text: "Banner / Plakat", punkte: 8, akzeptiert: ["banner", "plakat", "schild", "poster"] }
             ]
