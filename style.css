@@ -248,6 +248,64 @@ nav a[aria-current="page"]:hover {
 .freeplay-card:active {
     transform: scale(0.98);
 }
+/* =========================================
+   SCROLLBAR FÜR SEITE 2 (VERTIKAL & HORIZONTAL)
+   ========================================= */
+
+/* 1. Vertikales Scrollen für die ganze Seite erlauben */
+html, body {
+    overflow-y: auto;
+    scrollbar-width: thin; /* Für Firefox */
+    scrollbar-color: rgba(255, 255, 255, 0.5) rgba(0, 0, 0, 0.15);
+}
+
+/* Schicke dünne Scrollbar für Chrome, Edge & Safari */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* 2. Horizontaler Scroll-Container für die 7 Daily Games */
+.daily-scroll-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+    padding: 4px 2px 12px 2px !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Deutlich sichtbare Scrollbar unter den 7 Daily-Karten */
+.daily-scroll-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.daily-scroll-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+}
+
+.daily-scroll-container::-webkit-scrollbar-thumb {
+    background: #F08080; /* Dein Rosa-Akzentton */
+    border-radius: 10px;
+}
 
 /* =========================================
    MINI-GAMES & 7-TAGE-SIEGESSERIE
