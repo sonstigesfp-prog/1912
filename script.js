@@ -259,7 +259,7 @@ if (diArea) {
     neueFarbe();
 }
 
-// --- 3. MITTWOCH: ZAHLENRATEN ---
+
 // --- 3. MITTWOCH: ZAHLEN-WORDLE (5 VERSUCHE, 1-100) ---
 const miBoard = document.getElementById('mi-board');
 if (miBoard) {
@@ -661,7 +661,7 @@ if (fdBoard) {
         {
             frage: "Nenne etwas, das man morgens als Erstes nach dem Aufwachen macht!",
             antworten: [
-                { text: "Aufs Handy schauen", punkte: 35, akzeptiert: ["handy", "aufs handy schauen", "smartphone", "wecker", "uhrzeit", "nachrichten"] },
+                { text: "Aufs Handy schauen", punkte: 35, akzeptiert: ["handy", "aufs handy schauen", "smartphone", "wecker", "uhr", "nachrichten"] },
                 { text: "Auf die Toilette gehen", punkte: 26, akzeptiert: ["toilette", "klo", "pipi", "bad", "badezimmer"] },
                 { text: "Kaffee / Tee trinken", punkte: 19, akzeptiert: ["kaffee", "tee", "trinken", "wasser"] },
                 { text: "Zähne putzen", punkte: 12, akzeptiert: ["zähne putzen", "zähneputzen", "waschen", "duschen"] },
@@ -814,7 +814,7 @@ if (fdBoard) {
                 { text: "Gangnam Style (PSY)", punkte: 40, akzeptiert: ["gangnam style", "psy"] },
                 { text: "Dynamite", punkte: 24, akzeptiert: ["dynamite"] },
                 { text: "Kill This Love", punkte: 16, akzeptiert: ["kill this love"] },
-                { text: "God's Menu / Thunderous (SKZ)", punkte: 12, akzeptiert: ["gods menu", "god's menu", "thunderous", "maniac", "s-class"] },
+                { text: "God's Menu", punkte: 12, akzeptiert: ["gods menu", "god's menu"] },
                 { text: "OMG.", punkte: 8, akzeptiert: ["omg"] }
             ]
         },
