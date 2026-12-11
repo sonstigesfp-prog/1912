@@ -10,7 +10,13 @@
 }
 
 body {
-    background: linear-gradient(135deg, #FFC0CB, #D291BC);
+    /* Dein eigenes Bild als Hintergrund */
+    background-image: url('');
+    background-size: cover;          /* Füllt den gesamten Bildschirm aus */
+    background-position: center;     /* Zentriert das Bild */
+    background-repeat: no-repeat;    /* Verhindert Kacheln */
+    background-attachment: fixed;    /* Bild bleibt beim Scrollen ruhig stehen */
+    
     color: #FEFCFF;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     display: flex;
@@ -19,8 +25,9 @@ body {
     min-height: 100vh;
     margin: 0;
     padding: 15px;
-    overflow-x: hidden; /* Verhindert seitliches Wackeln am Handy */
+    overflow-x: hidden;
 }
+
 
 .container {
     text-align: center;
