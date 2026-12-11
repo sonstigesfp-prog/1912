@@ -590,3 +590,73 @@ html, body {
     min-width: 32px;
     text-align: center;
 }
+
+/* =========================================
+   ORDNE ES! (DRAG & DROP SORTIERSPIEL)
+   ========================================= */
+.sort-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    user-select: none;
+    touch-action: none; /* Verhindert, dass die ganze Seite beim Ziehen mitscrollt */
+}
+
+.sort-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    cursor: grab;
+    transition: transform 0.15s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.sort-item:active {
+    cursor: grabbing;
+}
+
+/* Karte während sie gezogen wird */
+.sort-item.dragging {
+    opacity: 0.85;
+    transform: scale(1.04);
+    background: rgba(240, 128, 128, 0.55);
+    border-color: #ffd700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+/* Auswertung nach dem Prüfen */
+.sort-item.richtig {
+    background: rgba(42, 157, 143, 0.85);
+    border-color: #4dff88;
+}
+
+.sort-item.falsch {
+    background: rgba(230, 57, 70, 0.65);
+    border-color: #ff4d4d;
+}
+
+.sort-arrows {
+    display: flex;
+    gap: 4px;
+}
+
+.arrow-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.arrow-btn:active {
+    background: rgba(255, 255, 255, 0.45);
+}
