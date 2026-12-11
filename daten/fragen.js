@@ -55,3 +55,247 @@
                   "ROUTE", "TIERE", "YACHT", "UNTEN", "INSEL", "FEIND", "FORST", "HUFEN", "KOBRA",
                   "RINNE", "SALBE", "SPULE", "VORAB","TUPEL", "WÄRME","POKAL", "OPFER"
                  ];
+// 3. Familien duell
+ const duellFragen = [
+        {
+            frage: "Nenne etwas, das auf keiner Geburtstags-Party fehlen darf!",
+            antworten: [
+                { text: "Kuchen / Torte", punkte: 38, akzeptiert: ["kuchen", "torte", "geburtstagskuchen", "geburtstagstorte"] },
+                { text: "Musik", punkte: 24, akzeptiert: ["musik", "lieder", "songs", "playlist"] },
+                { text: "Geschenke", punkte: 18, akzeptiert: ["geschenke", "geschenk"] },
+                { text: "Getränke / Alkohol", punkte: 12, akzeptiert: ["getränke", "alkohol", "drinks", "sekt", "bier", "cocktails"] },
+                { text: "Luftballons / Deko", punkte: 8, akzeptiert: ["luftballons", "ballons", "deko", "dekoration", "kerzen"] }
+            ]
+        },
+        {
+            frage: "Nenne etwas, das man morgens als Erstes nach dem Aufwachen macht!",
+            antworten: [
+                { text: "Aufs Handy schauen", punkte: 35, akzeptiert: ["handy", "aufs handy schauen", "smartphone", "wecker", "uhr", "nachrichten"] },
+                { text: "Auf die Toilette gehen", punkte: 26, akzeptiert: ["toilette", "klo", "pipi", "bad", "badezimmer"] },
+                { text: "Kaffee / Tee trinken", punkte: 19, akzeptiert: ["kaffee", "tee", "trinken", "wasser"] },
+                { text: "Zähne putzen", punkte: 12, akzeptiert: ["zähne putzen", "zähneputzen", "waschen", "duschen"] },
+                { text: "Strecken / Gähnen", punkte: 8, akzeptiert: ["strecken", "gähnen", "aufstehen", "augen öffnen"] }
+            ]
+        },
+        {
+            frage: "Nenne etwas, das man auf ein K-Pop-Konzert mitnimmt!",
+            antworten: [
+                { text: "Lightstick", punkte: 42, akzeptiert: ["lightstick", "leuchtstab", "army bomb", "nachimbong"] },
+                { text: "Handy / Powerbank", punkte: 25, akzeptiert: ["handy", "powerbank", "kamera", "smartphone"] },
+                { text: "Ticket / Ausweis", punkte: 15, akzeptiert: ["ticket","tickets", "karte", "eintrittskarte", "ausweis"] },
+                { text: "Photocards", punkte: 10, akzeptiert: ["photocards", "photocard", "fotokarten", "karten"] },
+                { text: "Banner / Plakat", punkte: 8, akzeptiert: ["banner", "plakat", "schild", "poster"] }
+            ]
+        },
+        {
+            frage: "Nenne ein Tier, das nachtaktiv ist!",
+            antworten: [
+                { text: "Eule", punkte: 40, akzeptiert: ["eule", "eulen", "uhu", "kauz"] },
+                { text: "Fledermaus", punkte: 27, akzeptiert: ["fledermaus", "fledermäuse"] },
+                { text: "Katze", punkte: 15, akzeptiert: ["katze", "katzen", "kater"] },
+                { text: "Fuchs / Waschbär", punkte: 11, akzeptiert: ["fuchs", "waschbär", "igel", "dachs"] },
+                { text: "Wolf", punkte: 7, akzeptiert: ["wolf", "wölfe"] }
+            ]
+        },
+          {
+            frage: "Nenne etwas, das Kinder nicht mögen",
+            antworten: [
+                { text: "Hausarbeit", punkte: 40, akzeptiert: ["putzen", "aufräumen", "hausarbeit"] },
+                { text: "Gemüse", punkte: 27, akzeptiert: ["brokoli", "gemüse", "Karotte"] },
+                { text: "Regen", punkte: 15, akzeptiert: ["schlechtes Wetter","regen"] },
+                { text: "Schule", punkte: 11, akzeptiert: ["uni", "schule", "lernen"] },
+                { text: "Hausaufgaben", punkte: 7, akzeptiert: ["aufgaben","hausaufgaben"] }
+            ]
+        },
+          {
+            frage: "Nenne eine bekannte Sportschuhemarke",
+            antworten: [
+                { text: "Nike", punkte: 35, akzeptiert: ["nike"] },
+                { text: "Adidas", punkte: 22, akzeptiert: ["adidas"] },
+                { text: "Puma", punkte: 15, akzeptiert: ["Puma"] },
+                { text: "Reebok", punkte: 8, akzeptiert: ["reebook"] },
+                { text: "New Balance", punkte: 7, akzeptiert: ["new balance"] }
+            ]
+        },
+          {
+            frage: "Nenne etwas, das wir tun wenn wir traurig sind",
+            antworten: [
+                { text: "weinen", punkte: 40, akzeptiert: ["weinen", "heulen"] },
+                { text: "essen", punkte: 27, akzeptiert: ["essen", "snacken"] },
+                { text: "musik hören", punkte: 15, akzeptiert: ["musik", "musik hören"] },
+                { text: "Schlafen", punkte: 11, akzeptiert: ["schlafen", "nappen", "nickerchen"] },
+                { text: "trinken", punkte: 7, akzeptiert: ["trinken"] }
+            ]
+      },
+          {
+            frage: "Deine Lieblingseissorte",
+            antworten: [
+                { text: "Schokolade", punkte: 37, akzeptiert: ["schokolade"] },
+                { text: "Vanille", punkte: 28, akzeptiert: ["vanille"] },
+                { text: "Stracciatella", punkte: 13, akzeptiert: ["stracciatella"] },
+                { text: "Zitrone", punkte: 12, akzeptiert: ["zitrone"] },
+                { text: "Pistazie", punkte: 10, akzeptiert: ["Pistazie"] }
+            ]
+      },
+          {
+            frage: "Was findest du im Badzimmwe",
+            antworten: [
+                { text: "Zahnbrüste", punkte: 44, akzeptiert: ["zahnbrüste", "bürste"] },
+                { text: "Toilette", punkte: 23 , akzeptiert: ["wc", "toilette", "klo"] },
+                { text: "Seife", punkte: 14, akzeptiert: ["seife", "shampoo", "duschgel"] },
+                { text: "Dusche", punkte: 10, akzeptiert: ["dusche", "bad",] },
+                { text: "Handtücher", punkte: 9, akzeptiert: ["handtücher"] }
+            ]
+        },
+          {
+            frage: "Wenn du an die CDU denkst, dann denkst du an?",
+            antworten: [
+                { text: "Korruption", punkte: 40, akzeptiert: ["korruption", "sendenaffäre"] },
+                { text: "Angela Merkel", punkte: 27, akzeptiert: ["merkel", "angela merkel", "angela"] },
+                { text: "weiße Männer", punkte: 15, akzeptiert: ["weiße männer", "männer"] },
+                { text: "Armin Laschet", punkte: 11, akzeptiert: ["armin lascht", "lascht", "armin"] },
+                { text: "Friedrich Merz", punkte: 7, akzeptiert: ["friedrich merz", "merz"] }
+            ] 
+        },
+                {
+            frage: "Nenne eine der bekanntesten K-Pop-Boygroups aller Zeiten!",
+            antworten: [
+                { text: "BTS", punkte: 42, akzeptiert: ["bts", "bangtan", "bangtan boys"] },
+                { text: "Stray Kids", punkte: 24, akzeptiert: ["stray kids", "skz", "straykids"] },
+                { text: "EXO", punkte: 15, akzeptiert: ["exo"] },
+                { text: "SEVENTEEN", punkte: 11, akzeptiert: ["seventeen", "svt"] },
+                { text: "BIGBANG", punkte: 8, akzeptiert: ["bigbang", "big bang"] }
+            ]
+        },
+        {
+            frage: "Nenne eine der bekanntesten K-Pop-Girlgroups!",
+            antworten: [
+                { text: "BLACKPINK", punkte: 40, akzeptiert: ["blackpink", "black pink", "bp"] },
+                { text: "TWICE", punkte: 25, akzeptiert: ["twice"] },
+                { text: "aespa", punkte: 15, akzeptiert: ["aespa"] },
+                { text: "IVE", punkte: 12, akzeptiert: ["ive"] },
+                { text: "Red Velvet", punkte: 8, akzeptiert: ["red velvet", "rv"] }
+            ]
+        },
+        {
+            frage: "Nenne eines der großen K-Pop-Labels (Entertainment-Agenturen)!",
+            antworten: [
+                { text: "HYBE", punkte: 36, akzeptiert: ["hybe", "big hit", "bighit"] },
+                { text: "JYP Entertainment", punkte: 26, akzeptiert: ["jyp", "jyp entertainment"] },
+                { text: "SM Entertainment", punkte: 20, akzeptiert: ["sm", "sm entertainment"] },
+                { text: "YG Entertainment", punkte: 11, akzeptiert: ["yg", "yg entertainment"] },
+                { text: "Starship", punkte: 7, akzeptiert: ["starship", "starship entertainment"] }
+            ]
+        },
+        {
+            frage: "Nenne etwas, das man als K-Pop-Fan sammelt!",
+            antworten: [
+                { text: "Photocards", punkte: 44, akzeptiert: ["photocards", "photocard", "fotokarten", "karten", "pcs"] },
+                { text: "Alben / CDs", punkte: 25, akzeptiert: ["alben", "album", "cds", "cd"] },
+                { text: "Lightsticks", punkte: 14, akzeptiert: ["lightsticks", "lightstick", "leuchtstab"] },
+                { text: "Poster", punkte: 10, akzeptiert: ["poster", "plakate", "plakat"] },
+                { text: "Merch / Plüschtiere", punkte: 7, akzeptiert: ["merch", "plüschtiere", "kleidung", "hoodies"] }
+            ]
+        },
+        {
+            frage: "Nenne einen typischen Begriff aus der K-Pop-Welt!",
+            antworten: [
+                { text: "Bias", punkte: 35, akzeptiert: ["bias", "ult", "ultimate bias", "bias wrecker"] },
+                { text: "Comeback", punkte: 25, akzeptiert: ["comeback", "cb"] },
+                { text: "Maknae", punkte: 18, akzeptiert: ["maknae"] },
+                { text: "Fandom / Stan", punkte: 13, akzeptiert: ["fandom", "stan", "stans"] },
+                { text: "Idol", punkte: 9, akzeptiert: ["idol", "trainee", "visual", "leader"] }
+            ]
+        },
+        {
+            frage: "Nenne eine Position, die ein K-Pop-Idol in einer Gruppe haben kann!",
+            antworten: [
+                { text: "Leader", punkte: 34, akzeptiert: ["leader", "anführer"] },
+                { text: "Main Vocalist", punkte: 24, akzeptiert: ["vocal", "vocalist", "main vocal", "sänger", "gesang"] },
+                { text: "Main Dancer", punkte: 20, akzeptiert: ["dancer", "main dancer", "tänzer", "tanzen"] },
+                { text: "Main Rapper", punkte: 14, akzeptiert: ["rapper", "main rapper", "rap"] },
+                { text: "Visual / Center", punkte: 8, akzeptiert: ["visual", "center", "face of the group", "maknae"] }
+            ]
+        },
+        {
+            frage: "Nenne einen K-Pop song, den fast jeder kennt!",
+            antworten: [
+                { text: "Gangnam Style (PSY)", punkte: 40, akzeptiert: ["gangnam style", "psy"] },
+                { text: "Dynamite", punkte: 24, akzeptiert: ["dynamite"] },
+                { text: "Kill This Love", punkte: 16, akzeptiert: ["kill this love"] },
+                { text: "God's Menu", punkte: 12, akzeptiert: ["gods menu", "god's menu"] },
+                { text: "OMG.", punkte: 8, akzeptiert: ["omg"] }
+            ]
+        },
+        {
+            frage: "Nenne einen der bekanntesten Shonen-Anime aller Zeiten!",
+            antworten: [
+                { text: "Naruto", punkte: 36, akzeptiert: ["naruto", "naruto shippuden"] },
+                { text: "One Piece", punkte: 28, akzeptiert: ["one piece", "onepiece"] },
+                { text: "Dragon Ball", punkte: 18, akzeptiert: ["dragon ball", "dragonball", "dragon ball z", "dbz"] },
+                { text: "Attack on Titan", punkte: 11, akzeptiert: ["attack on titan", "aot", "shingeki no kyojin"] },
+                { text: "Demon Slayer / Jujutsu Kaisen", punkte: 7, akzeptiert: ["demon slayer", "kimetsu no yaiba", "jujutsu kaisen", "jjk", "my hero academia", "bleach"] }
+            ]
+        },
+        {
+            frage: "Nenne einen extrem bekannten Anime-Hauptcharakter!",
+            antworten: [
+                { text: "Son Goku", punkte: 35, akzeptiert: ["goku", "son goku"] },
+                { text: "Naruto Uzumaki", punkte: 27, akzeptiert: ["naruto", "naruto uzumaki"] },
+                { text: "Monkey D. Ruffy (Luffy)", punkte: 20, akzeptiert: ["ruffy", "luffy", "monkey d ruffy", "monkey d luffy"] },
+                { text: "Ash Ketchum / Pikachu", punkte: 11, akzeptiert: ["ash", "ash ketchum", "pikachu"] },
+                { text: "Eren Jäger / Tanjiro / Gojo", punkte: 7, akzeptiert: ["eren", "eren jäger", "tanjiro", "gojo", "satoru gojo", "ichigo", "deku"] }
+            ]
+        },
+        {
+            frage: "Nenne einen berühmten Studio-Ghibli-Film!",
+            antworten: [
+                { text: "Chihiros Reise ins Zauberland", punkte: 38, akzeptiert: ["chihiro", "chihiros reise ins zauberland", "spirited away"] },
+                { text: "Mein Nachbar Totoro", punkte: 26, akzeptiert: ["totoro", "mein nachbar totoro"] },
+                { text: "Das wandelnde Schloss", punkte: 18, akzeptiert: ["das wandelnde schloss", "wandelndes schloss", "howls moving castle"] },
+                { text: "Prinzessin Mononoke", punkte: 11, akzeptiert: ["mononoke", "prinzessin mononoke"] },
+                { text: "Ponyo / Kikis kleiner Lieferservice", punkte: 7, akzeptiert: ["ponyo", "kiki", "kikis kleiner lieferservice", "die letzten glühwürmchen"] }
+            ]
+        },
+        {
+            frage: "Nenne etwas, das in fast jedem Anime vorkommt!",
+            antworten: [
+                { text: "Ein episches Intro / Opening", punkte: 32, akzeptiert: ["opening", "intro", "musik", "song"] },
+                { text: "Ein Strand- oder Onsen-Folge (Filler)", punkte: 25, akzeptiert: ["strandfolge", "strand", "onsen", "filler", "badehaus"] },
+                { text: "Überkräfte / Spezialattacken", punkte: 20, akzeptiert: ["superkräfte", "kräfte", "magie", "attacken", "kämpfe", "kampf"] },
+                { text: "Bunte Haare / Verrückte Frisuren", punkte: 14, akzeptiert: ["bunte haare", "haare", "frisuren", "haarfarben"] },
+                { text: "Essen (Ramen, Onigiri, Bento)", punkte: 9, akzeptiert: ["essen", "ramen", "onigiri", "bento", "nudeln"] }
+            ]
+        },
+        {
+            frage: "Nenne ein japanisches Gericht, das man ständig in Anime sieht!",
+            antworten: [
+                { text: "Ramen (Nudelsuppe)", punkte: 42, akzeptiert: ["ramen", "nudelsuppe", "nudeln"] },
+                { text: "Onigiri (Reisbällchen)", punkte: 24, akzeptiert: ["onigiri", "reisbällchen", "reis"] },
+                { text: "Sushi", punkte: 16, akzeptiert: ["sushi"] },
+                { text: "Bento-Box", punkte: 11, akzeptiert: ["bento", "bento box", "bentobox"] },
+                { text: "Takoyaki / Dango / Mochi", punkte: 7, akzeptiert: ["takoyaki", "dango", "mochi", "curry", "katsudon", "matcha"] }
+            ]
+        },
+        {
+            frage: "Nenne eine Plattform, auf der man Anime schaut!",
+            antworten: [
+                { text: "Crunchyroll", punkte: 48, akzeptiert: ["crunchyroll", "crunchy"] },
+                { text: "Netflix", punkte: 28, akzeptiert: ["netflix"] },
+                { text: "Amazon Prime Video", punkte: 10, akzeptiert: ["prime", "amazon", "amazon prime"] },
+                { text: "Disney+", punkte: 8, akzeptiert: ["disney", "disney plus", "disney+"] },
+                { text: "ADN / ProSieben MAXX", punkte: 6, akzeptiert: ["adn", "prosieben maxx", "pro7 maxx", "wakanim", "youtube"] }
+            ]
+        },
+        {
+            frage: "Nenne ein typisches Anime-Genre!",
+            antworten: [
+                { text: "Shonen (Action / Abenteuer)", punkte: 36, akzeptiert: ["shonen", "action", "abenteuer"] },
+                { text: "Romance (Romantik)", punkte: 26, akzeptiert: ["romance", "romantik", "liebe"] },
+                { text: "Isekai (Andere Welt)", punkte: 18, akzeptiert: ["isekai", "fantasy"] },
+                { text: "Slice of Life", punkte: 12, akzeptiert: ["slice of life", "alltag", "comedy"] },
+                { text: "Horror / Mystery / Shojo", punkte: 8, akzeptiert: ["horror", "mystery", "shojo", "seinen", "sports", "mecha"] }
+            ]
+
+        }
+    ];
