@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordne es! - Birthday Girl</title>
+    <link rel="stylesheet" href="style.css?v=45">
+</head>
+<body>
+<div class="container">
+    <nav class="tabs">
+        <ul>
+            <li><a href="seite_2.html">⬅️ Zurück zu Mini Games</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-box">
+        <h3>🔢 Ordne es!</h3>
+        <p id="sort-frage" style="font-size: 0.95rem; font-weight: bold; margin: 0 0 6px 0;">
+            Ordne die K-Pop-Companies nach ihrem Gründungsjahr!
+        </p>
+        <p style="font-size: 0.8rem; opacity: 0.8; margin: 0 0 14px 0;">
+            ⬆️ Oben = <b>Älteste</b> | ⬇️ Unten = <b>Neueste</b><br>
+            (Ziehe die Karten mit dem Finger oder nutze die Pfeile)
+        </p>
+
+        <!-- HIER ERSCHEINEN DIE SORTIERBAREN KARTEN -->
+        <div id="sort-list" class="sort-list"></div>
+
+        <!-- PRÜFEN- & WEITER-BUTTON -->
+        <button class="game-btn" id="sort-check-btn" style="width: 100%; margin: 14px 0 0 0; background: #F08080; font-weight: bold;">
+            Reihenfolge prüfen
+        </button>
+
+        <div class="game-status" id="sort-status">Ziehe alle 5 Karten an die richtige Stelle! 🦉</div>
+    </div>
+</div>
+
+<!-- Eigene Skript-Datei, damit nichts anderes blockiert wird: -->
+<script src="js/ordnen.js"></script>
+</body>
+</html>
