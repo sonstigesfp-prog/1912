@@ -434,7 +434,6 @@ window.playSSP = function(spielerWahl) {
 const wordleBoard = document.getElementById('wordle-board');
 if (wordleBoard) {
     // Wortliste (du kannst hier jederzeit eigene 5-Buchstaben-Wörter hinzufügen!)
-    const woerter = ["EULEN", "PARTY", "WAAGE", "GLANZ", "TRAUM", "LIEBE", "STERN", "BLUME", "KERZE", "TORTE", "GLÜCK", "SONNE","ESSEN", "ROUTE", "TIERE", "YACHT", "UNTEN", "INSEL", "FEIND", "FORST", "HUFEN", "KOBRA", "RINNE", "SALBE", "SPULE", "VORAB","TUPEL", "WÄRME","POKAL", "OPFER"];
     const zielWort = woerter[Math.floor(Math.random() * woerter.length)];
     let versuch = 0;
     let spielVorbei = false;
