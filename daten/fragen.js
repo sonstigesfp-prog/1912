@@ -280,13 +280,23 @@
         {
             frage: "Nenne eine Plattform, auf der man Anime schaut!",
             antworten: [
-                { text: "Crunchyroll", punkte: 48, akzeptiert: ["crunchyroll", "crunchy"] },
-                { text: "Netflix", punkte: 28, akzeptiert: ["netflix"] },
-                { text: "Amazon Prime Video", punkte: 10, akzeptiert: ["prime", "amazon", "amazon prime"] },
-                { text: "Disney+", punkte: 8, akzeptiert: ["disney", "disney plus", "disney+"] },
-                { text: "ADN / ProSieben MAXX", punkte: 6, akzeptiert: ["adn", "prosieben maxx", "pro7 maxx", "wakanim", "youtube"] }
+                 { text: "Crunchyroll", punkte: 48, akzeptiert: ["crunchyroll", "crunchy"] },
+                    { text: "Netflix", punkte: 28, akzeptiert: ["netflix"] },
+                    { text: "Amazon Prime Video", punkte: 10, akzeptiert: ["prime", "amazon", "amazon prime"] },
+                    { text: "Disney+", punkte: 8, akzeptiert: ["disney", "disney plus", "disney+"] },
+                    { text: "ADN / ProSieben MAXX", punkte: 6, akzeptiert: ["adn", "prosieben maxx", "pro7 maxx", "wakanim", "youtube"] }
             ]
         },
+         {
+                frage: "Nenne mir meist gesuchten Female Idols in 2021",
+                antworten: [
+                { text: "Lisa", punkte: 48, akzeptiert: ["lisa", "lalisa"] },
+                { text: "jennie", punkte: 28, akzeptiert: ["jennie"] },
+                { text: "iu", punkte: 10, akzeptiert: ["iu", "Ji eun"] },
+                { text: "suzy", punkte: 8, akzeptiert: ["suzy", "suji"] },
+                { text: "Irene, punkte: 6, akzeptiert: ["Irene", bae joohyeon", "joohyeon"
+                ]
+            },
         {
             frage: "Nenne ein typisches Anime-Genre!",
             antworten: [
