@@ -12,10 +12,10 @@
 body {
     /* Dein eigenes Bild als Hintergrund */
     background-image: url('background1.png');
-    background-size: cover;          /* Füllt den gesamten Bildschirm aus */
-    background-position: center;     /* Zentriert das Bild */
-    background-repeat: no-repeat;    /* Verhindert Kacheln */
-    background-attachment: fixed;    /* Bild bleibt beim Scrollen ruhig stehen */
+    background-size: cover;          
+    background-position: center;    
+    background-repeat: no-repeat;  
+    background-attachment: fixed;    
     
     color: #FEFCFF;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
