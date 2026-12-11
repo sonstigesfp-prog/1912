@@ -1041,3 +1041,208 @@ if (fdBoard) {
 
     starteNeueRunde();
 }
+// ==========================================
+// ORDNE ES! - DRAG & DROP SORTIERSPIEL
+// ==========================================
+
+const sortierRunden = [
+    {
+        titel: "Ordne die K-Pop-Companies nach ihrem Gründungsjahr!",
+        hinweis: "⬆️ Oben = <b>Älteste</b> | ⬇️ Unten = <b>Neueste</b>",
+        // WICHTIG: Hier immer in der RICHTIGEN Reihenfolge (von oben nach unten) eintragen!
+        elemente: [
+            { name: "SM Entertainment", info: "1995" },
+            { name: "YG Entertainment", info: "1996" },
+            { name: "JYP Entertainment", info: "1997" },
+            { name: "Starship Entertainment", info: "2008" },
+            { name: "KQ Entertainment", info: "2013" }
+        ]
+    },
+    {
+        titel: "Ordne diese K-Pop-Companies (Generation 2) nach Gründung!",
+        hinweis: "⬆️ Oben = <b>Älteste</b> | ⬇️ Unten = <b>Neueste</b>",
+        elemente: [
+            { name: "DSP Media", info: "1991" },
+            { name: "Big Hit (heute HYBE)", info: "2005" },
+            { name: "Cube Entertainment", info: "2006" },
+            { name: "Pledis Entertainment", info: "2007" },
+            { name: "Source Music", info: "2009" }
+        ]
+    },
+    {
+        titel: "Ordne diese K-Pop-Gruppen nach ihrem Debüt-Datum!",
+        hinweis: "⬆️ Oben = <b>Frühestes Debüt</b> | ⬇️ Unten = <b>Neuestes Debüt</b>",
+        elemente: [
+            { name: "Monsta X", info: "Mai 2015" },
+            { name: "TWICE", info: "Okt. 2015" },
+            { name: "Stray Kids", info: "März 2018" },
+            { name: "aespa", info: "Nov. 2020" },
+            { name: "ILLIT", info: "März 2024" }
+        ]
+    },
+    {
+        titel: "Ordne diese Anime nach dem Start ihrer TV-Serie!",
+        hinweis: "⬆️ Oben = <b>Ältester Anime</b> | ⬇️ Unten = <b>Neuester Anime</b>",
+        elemente: [
+            { name: "Dragon Ball", info: "1986" },
+            { name: "One Piece", info: "1999" },
+            { name: "Naruto", info: "2002" },
+            { name: "Attack on Titan", info: "2013" },
+            { name: "Jujutsu Kaisen", info: "2020" }
+        ]
+    }
+];
+
+let aktuelleRunde = null;
+let aktuelleReihenfolge = [];
+let rundeGeloest = false;
+
+const listEl    = document.getElementById('sort-list');
+const frageEl   = document.getElementById('sort-frage');
+const checkBtn  = document.getElementById('sort-check-btn');
+const statusEl  = document.getElementById('sort-status');
+
+function ladeSortierRunde() {
+    let neueRunde;
+    do {
+        neueRunde = sortierRunden[Math.floor(Math.random() * sortierRunden.length)];
+    } while (neueRunde === aktuelleRunde && sortierRunden.length > 1);
+
+    aktuelleRunde = neueRunde;
+    rundeGeloest = false;
+
+    if (frageEl) frageEl.innerText = aktuelleRunde.titel;
+    statusEl.innerText = "Ziehe die Karten an die richtige Position! 🦉";
+    checkBtn.innerText = "Reihenfolge prüfen";
+
+    // Elemente zufällig durchmischen (sicherstellen, dass es nicht schon gelöst startet)
+    do {
+        aktuelleReihenfolge = [...aktuelleRunde.elemente].sort(() => Math.random() - 0.5);
+    } while (istReihenfolgeRichtig());
+
+    zeichneListe(false);
+}
+
+function istReihenfolgeRichtig() {
+    return aktuelleReihenfolge.every((item, idx) => item.name === aktuelleRunde.elemente[idx].name);
+}
+
+function zeichneListe(mitAufloesung) {
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    aktuelleReihenfolge.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'sort-item';
+        div.dataset.index = index;
+
+        // Farben & Jahreszahlen anzeigen, wenn geprüft wurde
+        if (mitAufloesung) {
+            const istKorrekt = item.name === aktuelleRunde.elemente[index].name;
+            div.classList.add(istKorrekt ? 'richtig' : 'falsch');
+            div.innerHTML = `
+                <span>${index + 1}. ${item.name}</span>
+                <span style="font-size: 0.85rem; opacity: 0.9;">(${item.info}) ${istKorrekt ? '✅' : '❌'}</span>
+            `;
+        } else {
+            div.innerHTML = `
+                <span>☰ ${item.name}</span>
+                <div class="sort-arrows">
+                    <button class="arrow-btn" onclick="verschiebeKarte(${index}, -1)" ${index === 0 ? 'disabled style="opacity:0.3;"' : ''}>⬆️</button>
+                    <button class="arrow-btn" onclick="verschiebeKarte(${index}, 1)" ${index === aktuelleReihenfolge.length - 1 ? 'disabled style="opacity:0.3;"' : ''}>⬇️</button>
+                </div>
+            `;
+            aktiviereTouchDrag(div, index);
+        }
+
+        listEl.appendChild(div);
+    });
+}
+
+// Klick-Pfeile für schnelles Tauschen
+window.verschiebeKarte = function(index, richtung) {
+    if (rundeGeloest) return;
+    const zielIndex = index + richtung;
+    if (zielIndex < 0 || zielIndex >= aktuelleReihenfolge.length) return;
+
+    const temp = aktuelleReihenfolge[index];
+    aktuelleReihenfolge[index] = aktuelleReihenfolge[zielIndex];
+    aktuelleReihenfolge[zielIndex] = temp;
+
+    zeichneListe(false);
+};
+
+// Echtes Drag & Drop (für Handy-Touch & PC-Maus)
+function aktiviereTouchDrag(element, startIndex) {
+    element.addEventListener('pointerdown', (e) => {
+        // Ignorieren, wenn direkt auf einen Pfeil-Button geklickt wurde
+        if (e.target.closest('.arrow-btn') || rundeGeloest) return;
+
+        element.classList.add('dragging');
+        element.setPointerCapture(e.pointerId);
+
+        const onPointerMove = (moveEvent) => {
+            const karten = [...listEl.querySelectorAll('.sort-item')];
+            karten.forEach((karte, zielIndex) => {
+                if (zielIndex === startIndex) return;
+                const rect = karte.getBoundingClientRect();
+                const mitteY = rect.top + rect.height / 2;
+
+                // Wenn der Finger über die Mitte einer anderen Karte zieht -> Plätze tauschen!
+                if ((startIndex < zielIndex && moveEvent.clientY > mitteY) ||
+                    (startIndex > zielIndex && moveEvent.clientY < mitteY)) {
+                    
+                    const bewegt = aktuelleReihenfolge.splice(startIndex, 1)[0];
+                    aktuelleReihenfolge.splice(zielIndex, 0, bewegt);
+                    startIndex = zielIndex;
+                    zeichneListe(false);
+                    
+                    // Neu gezeichnete Karte wieder als aktiv markieren
+                    const neueKarte = listEl.querySelectorAll('.sort-item')[startIndex];
+                    if (neueKarte) neueKarte.classList.add('dragging');
+                }
+            });
+        };
+
+        const onPointerUp = () => {
+            element.classList.remove('dragging');
+            listEl.querySelectorAll('.sort-item').forEach(k => k.classList.remove('dragging'));
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+        };
+
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+    });
+}
+
+// Prüfen-Button
+if (checkBtn) {
+    checkBtn.onclick = () => {
+        if (rundeGeloest) {
+            ladeSortierRunde();
+            return;
+        }
+
+        const alleRichtig = istReihenfolgeRichtig();
+        zeichneListe(true); // Zeigt Grüne/Rote Karten + Jahreszahlen
+
+        if (alleRichtig) {
+            rundeGeloest = true;
+            statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🎉 Perfekt sortiert! Alles in der richtigen Reihenfolge!</span>`;
+            checkBtn.innerText = "🔄 Nächste Sortier-Runde";
+        } else {
+            statusEl.innerHTML = `<span style="color:#ff4d4d; font-weight:bold;">Noch nicht ganz! ❌</span> Rote Karten sind am falschen Platz.`;
+            checkBtn.innerText = "Nochmal sortieren";
+            // Nach 2 Sekunden wieder zum Weitersortieren freigeben
+            setTimeout(() => {
+                if (!rundeGeloest) {
+                    zeichneListe(false);
+                    checkBtn.innerText = "Reihenfolge prüfen";
+                }
+            }, 2200);
+        }
+    };
+}
+
+ladeSortierRunde();
