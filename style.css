@@ -11,7 +11,7 @@
 
 body {
     /* Dein eigenes Bild als Hintergrund */
-    background-image: url('');
+    background-image: url('background1.png');
     background-size: cover;          /* Füllt den gesamten Bildschirm aus */
     background-position: center;     /* Zentriert das Bild */
     background-repeat: no-repeat;    /* Verhindert Kacheln */
