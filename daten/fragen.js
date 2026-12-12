@@ -112,7 +112,7 @@
             antworten: [
                 { text: "Nike", punkte: 35, akzeptiert: ["nike"] },
                 { text: "Adidas", punkte: 22, akzeptiert: ["adidas"] },
-                { text: "Puma", punkte: 15, akzeptiert: ["Puma"] },
+                { text: "Puma", punkte: 15, akzeptiert: ["puma"] },
                 { text: "Reebok", punkte: 8, akzeptiert: ["reebook"] },
                 { text: "New Balance", punkte: 7, akzeptiert: ["new balance"] }
             ]
@@ -138,7 +138,7 @@
             ]
       },
           {
-            frage: "Was findest du im Badzimmwe",
+            frage: "Was findest du im Badzimmer",
             antworten: [
                 { text: "Zahnbrüste", punkte: 44, akzeptiert: ["zahnbrüste", "bürste"] },
                 { text: "Toilette", punkte: 23 , akzeptiert: ["wc", "toilette", "klo"] },
@@ -294,7 +294,7 @@
                 { text: "jennie", punkte: 28, akzeptiert: ["jennie"] },
                 { text: "iu", punkte: 10, akzeptiert: ["iu", "Ji eun"] },
                 { text: "suzy", punkte: 8, akzeptiert: ["suzy", "suji"] },
-                { text: "Irene, punkte: 6, akzeptiert: ["Irene", bae joohyeon", "joohyeon"
+                { text: "Irene, punkte: 6, akzeptiert: ["Irene", "bae joohyeon", "joohyeon"
                 ]
             },
         {
