@@ -237,7 +237,7 @@
                 { text: "jennie", punkte: 28, akzeptiert: ["jennie"] },
                 { text: "iu", punkte: 10, akzeptiert: ["iu", "Ji eun"] },
                 { text: "suzy", punkte: 8, akzeptiert: ["suzy", "suji"]},
-                { text: "Irene, punkte: 6, akzeptiert: ["Irene", "bae joohyeon", "joohyeon"]
+                { text: "Irene", punkte: 6, akzeptiert: ["Irene", "bae joohyeon", "joohyeon"]
                 ]
             },
         {
