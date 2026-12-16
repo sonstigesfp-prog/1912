@@ -18,118 +18,45 @@
         <h3>Guess the Song 💿</h3>
         <details class="anleitung-box">
             <summary>Ria erklärt. Ja Kostenlose!</summary>
-            <p>Guess the Song? Du hast 30 sek um zu erraten welcher Song es ist? Okay so es war doch viel zu einfach so i reverse the songs</p>
+            <p>Guess the Song? Wie halt heardle geht blablabla. </p>
         </details> 
           
-        <!-- Audio-Player & Abspiel-Button -->
-        <audio id="song-player"></audio>
-        <button class="game-btn" id="play-song-btn" style="width: 100%; margin: 0 0 15px 0; background: #F08080; font-weight: bold;">▶️ Song abspielen</button>
+        <!-- DIE 5 WORDLE-VERSUCHSZEILEN -->
+        <div id="heardle-board" class="heardle-board"></div>
 
-        <!-- Eingabefeld & Prüf-Button -->
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-            <input type="text" id="song-input" placeholder="Songtitel eintippen..." autocomplete="off" style="padding: 12px; border-radius: 10px; border: none; text-align: center; font-size: 1.05rem;">
-            <button class="game-btn" id="song-check-btn" style="margin: 0; width: 100%; font-weight: bold;">Antwort prüfen</button>
+        <!-- ZEIT-FORTSCHRITTSLEISTE (1s bis 5s) -->
+        <div class="heardle-progress-wrap">
+            <div class="heardle-segments">
+                <span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span>
+            </div>
+            <div class="heardle-bar-bg">
+                <div id="heardle-unlocked-bar" class="heardle-unlocked-bar" style="width: 20%;"></div>
+                <div id="heardle-play-bar" class="heardle-play-bar" style="width: 0%;"></div>
+            </div>
         </div>
 
-        <!-- Ergebnisanzeige (Zwingend erforderlich!) -->
-        <div class="game-status" id="song-status">Fortschritt: 0 / 3 richtig</div>
+        <!-- PLAY-BUTTON & AUDIO-PLAYER -->
+        <audio id="song-player"></audio>
+        <button class="heardle-play-btn" id="play-song-btn">▶️ 1s abspielen</button>
+
+        <!-- EINGABEFELD & BUTTONS (RATEN ODER SKIPPEN) -->
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+            <input type="text" id="song-input" placeholder="Songtitel eintippen..." autocomplete="off" style="padding: 12px; border-radius: 10px; border: none; text-align: center; font-size: 1rem;">
+            <div style="display: flex; gap: 8px;">
+                <button class="game-btn" id="song-skip-btn" style="flex: 1; margin: 0; background: rgba(255,255,255,0.15);">⏭️ +1s Skip</button>
+                <button class="game-btn" id="song-check-btn" style="flex: 2; margin: 0; background: #2a9d8f; font-weight: bold;">Absenden</button>
+            </div>
+        </div>
+
+        <div class="game-status" id="song-status">Hör genau hin! 🎧</div>
     </div>
 </div>
 
-<!-- Direktes Skript für Sonntag (blockiert nicht mehr durch andere Tage!) -->
-<script>
-    const songPlayer = document.getElementById('song-player');
-    const playBtn = document.getElementById('play-song-btn');
-    const inputEl = document.getElementById('song-input');
-    const checkBtn = document.getElementById('song-check-btn');
-    const statusEl = document.getElementById('song-status');
-
-    // Alle akzeptierten Antworten sind jetzt komplett kleingeschrieben!
-    const songs = [
-        { datei: "song1.mp3", anzeige: "Stray Kids - Thunderous", akzeptiert: ["thunderous", "skz thunderous", "stray kids - thunderous", "stray kids thunderous"] },
-        { datei: "song2.mp3", anzeige: "aespa - Supernova", akzeptiert: ["supernova", "aespa supernova", "aespa - supernova", "aespa - supernove"] },
-        { datei: "song3.mp3", anzeige: "Cravity - Awake", akzeptiert: ["awake", "cravity awake", "cravity - awake"] },
-        { datei: "song4.mp3", anzeige: "Monsta X - Rush Hour", akzeptiert: ["rush hour", "monsta x rush hour", "monstax rush hour", "monsta x - rush hour"] },
-        { datei: "song5.mp3", anzeige: "ILLIT - It's Me", akzeptiert: ["its me", "illit its me", "it's me", "illit it's me", "illit - it's me"] },
-        { datei: "song6.mp3", anzeige: "IVE - Baddie", akzeptiert: ["baddie", "ive baddie", "ive - baddie"] },
-        { datei: "song7.mp3", anzeige: "NEXZ - Saucin", akzeptiert: ["saucin", "nexz saucin", "nexz - saucin"] },
-        { datei: "song8.mp3", anzeige: "NiziU - Heartis", akzeptiert: ["heartis", "niziu heartis", "niziu - heartis"] },
-        { datei: "song9.mp3", anzeige: "BABYMONSTER - SHEESH", akzeptiert: ["sheesh", "shesh", "baby monster sheesh", "babymonster sheesh", "babymonster - sheesh"] },
-        { datei: "song10.mp3", anzeige: "TWICE - What is Love?", akzeptiert: ["what is love", "twice - what is love", "what is love?", "twice what is love"] },
-        { datei: "song11.mp3", anzeige: "Xdinary Heroes - Supernatural", akzeptiert: ["xdinary heros - supernatural", "xdinary heroes - supernatural", "xdinary heros supernatural", "xdinary heroes supernatural", "supernatural"] },
-        { datei: "song12.mp3", anzeige: "Miley Cyrus - Flowers", akzeptiert: ["flowers", "miley cyrus flowers", "miley cyrus - flowers"] }
-    ];
-
-    let aktuellerIndex = Math.floor(Math.random() * songs.length);
-    let punkte = 0;
-
-    function ladeSong() {
-        const s = songs[aktuellerIndex];
-        songPlayer.src = s.datei;
-        playBtn.innerText = "▶️ Song abspielen";
-        inputEl.value = "";
-    }
-
-    playBtn.onclick = () => {
-        if (songPlayer.paused) {
-            songPlayer.play()
-                .then(() => { playBtn.innerText = "⏸️ Pause"; })
-                .catch(() => { statusEl.innerHTML = `<span style="color:#ff4d4d;">⚠️ Datei <b>${songPlayer.getAttribute('src')}</b> fehlt auf GitHub!</span>`; });
-        } else {
-            songPlayer.pause();
-            playBtn.innerText = "▶️ Weiterhören";
-        }
-    };
-
-    // Flammen-Zähler im Speicher erhöhen
-    function flammeHinzufuegen() {
-        const heuteKey = new Date().toISOString().slice(0, 10);
-        if (localStorage.getItem('eulen_last_win') !== heuteKey) {
-            let streak = (parseInt(localStorage.getItem('eulen_streak')) || 0) + 1;
-            localStorage.setItem('eulen_streak', streak);
-            localStorage.setItem('eulen_last_win', heuteKey);
-        }
-    }
-
-    function pruefeEingabe() {
-        const tipp = inputEl.value.trim().toLowerCase();
-        if (!tipp) {
-            statusEl.innerText = "⚠️ Bitte erst einen Songtitel eintippen!";
-            return;
-        }
-
-        songPlayer.pause();
-        const s = songs[aktuellerIndex];
-
-        if (s.akzeptiert.includes(tipp)) {
-            punkte++;
-            if (punkte >= 3) {
-                statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🎉 3/3 Songs erraten! +1 Flamme! 🔥</span>`;
-                flammeHinzufuegen();
-                punkte = 0;
-            } else {
-                statusEl.innerHTML = `Richtig! Es war <b>${s.anzeige}</b> 🎶 (${punkte} / 3 geschafft)`;
-            }
-        } else {
-            statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider falsch! ❌</span> Es war <b>${s.anzeige}</b>.`;
-        }
-
-        let naechsterIndex;
-        do {
-            naechsterIndex = Math.floor(Math.random() * songs.length);
-        } while (naechsterIndex === aktuellerIndex && songs.length > 1);
-        
-        aktuellerIndex = naechsterIndex; // Diese Zeile hat vorher gefehlt!
-        setTimeout(ladeSong, 2000);
-    }
-
-    checkBtn.onclick = pruefeEingabe;
-    inputEl.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') pruefeEingabe();
-    });
-
-    ladeSong();
-</script>
+<!-- 1. Zuerst die Song-Liste aus dem Unterordner laden -->
+<script src="daten/songs.js?v=75"></script>
+<!-- 2. Danach die Spiellogik laden -->
+<script src="script.js?v=75"></script>
 </body>
 </html>
+Verwende Code mit Vorsicht.
 
