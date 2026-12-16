@@ -1,4 +1,4 @@
- const sortierRunden = [
+ const sortierRunden= [
         {
             titel: "Ordne die K-Pop-Companies nach ihrem Gründungsjahr!",
             hinweis: "⬆️ Oben = <b>Älteste</b> | ⬇️ Unten = <b>Neueste</b>",
