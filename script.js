@@ -463,71 +463,232 @@ if (wordleBoard) {
 }
 
 // --- 7. SONNTAG: GUESS THE SONG ---
-const songPlayer = document.getElementById('song-player');
-if (songPlayer) {
-    // Hier deine 12 MP3-Dateien & Lösungen eintragen (Kommas zwischen den Blöcken sind ergänzt!):
-    const songs = [
-        {
-            datei: "song1.mp3",
-            anzeige: "stray kids - thunderous",
-            akzeptiert: ["thunderous", "skz thunderous", "stray kids - thunderous"]
-        },
-        {
-            datei: "song2.mp3",
-            anzeige: "aespa - Supernova",
-            akzeptiert: ["supernova", "aespa supernova", "aespa - supernove"]
-        },
-        {
-            datei: "song3.mp3",
-            anzeige: "Cravity - Awake",
-            akzeptiert: ["awake", "cravity awake", "cravity - awake"]
-        },
-        {
-            datei: "song4.mp3",
-            anzeige: "Monsta X - Rush Hour",
-            akzeptiert: ["rush hour", "monsta x rush hour", "monstax rush hour"]
-        },
-        {
-            datei: "song5.mp3",
-            anzeige: "illit - its  Me",
-            akzeptiert: ["its Me", "illit its Me", "it's Me"]
-        },
-        {
-            datei: "song6.mp3",
-            anzeige: "Ive - Baddie",
-            akzeptiert: ["baddie", "ive baddie", "ive - baddie"]
-        },
-        {
-            datei: "song7.mp3",
-            anzeige: "nexz - saucin",
-            akzeptiert: ["saucin", "nexz saucin", "nexz saucin"]
-        },
-        {
-            datei: "song8.mp3",
-            anzeige: "niziu - heartis",
-            akzeptiert: ["heartis", "niziu heartis "]
-        },
-        {
-            datei: "song9.mp3",
-            anzeige: "Baby Monsters - sheesh",
-            akzeptiert: ["sheesh", "shesh", "baby monster sheesh"]
-        },
-        {
-            datei: "song10.mp3",
-            anzeige: "Twice - What is love?",
-            akzeptiert: ["what is love", "twice - what is love", "what is love?"]
-        },
-        {
-            datei: "song11.mp3",
-            anzeige: "xdinary heros - supernatural",
-            akzeptiert: ["xdinary heros - supernatural", "xdinary heros supernatural", "supernatural"]
-        },
-        {
-            datei: "song12.mp3",
-            anzeige: "Miley Cyrus - Flowers",
-            akzeptiert: ["flowers", "miley cyrus flowers", "miley cyrus - flowers"]
+// --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT API) ---
+const heardleBoard = document.getElementById('heardle-board');
+if (heardleBoard) {
+    // Greift auf "songListe" aus daten/songs.js zu!
+    const songs = songListe.map((eintrag, index) => {
+        const teile = eintrag.split(" - ");
+        const kuenstler = teile[0].toLowerCase().trim();
+        const titel = teile[1].toLowerCase().trim();
+        const titelOhneSonderzeichen = titel.replace(/[?'!.,]/g, "");
+
+        return {
+            id: index,
+            suchbegriff: eintrag.replace(" - ", " "),
+            anzeige: eintrag,
+            akzeptiert: [
+                titel,
+                titelOhneSonderzeichen,
+                `${kuenstler} ${titel}`,
+                `${kuenstler} - ${titel}`,
+                `${kuenstler} ${titelOhneSonderzeichen}`
+            ]
+        };
+    });
+
+    let gespielteSongs = JSON.parse(localStorage.getItem('songs_used')) || [];
+    let aktuellerSong = null;
+    let versuch = 0;          // 0 bis 4 (5 Versuche)
+    let erlaubteSekunden = 1; // Startet bei 1 Sekunde!
+    let spielVorbei = false;
+    let stopTimer = null;
+    let animFrame = null;
+
+    const songPlayer  = document.getElementById('song-player');
+    const playBtn     = document.getElementById('play-song-btn');
+    const skipBtn     = document.getElementById('song-skip-btn');
+    const checkBtn    = document.getElementById('song-check-btn');
+    const inputEl     = document.getElementById('song-input');
+    const statusEl    = document.getElementById('song-status');
+    const unlockedBar = document.getElementById('heardle-unlocked-bar');
+    const playBar     = document.getElementById('heardle-play-bar');
+
+    // Baut die 5 Wordle-Reihen auf
+    function baueBoard() {
+        heardleBoard.innerHTML = "";
+        for (let i = 0; i < 5; i++) {
+            const row = document.createElement('div');
+            row.className = 'heardle-row' + (i === 0 ? ' aktiv' : '');
+            row.id = `h-row-${i}`;
+            row.innerHTML = `<span>${i + 1}.</span><span></span>`;
+            heardleBoard.appendChild(row);
         }
-    ];
+    }
+
+    function updateZeitLeiste() {
+        if (unlockedBar) unlockedBar.style.width = `${erlaubteSekunden * 20}%`;
+        if (playBtn && !spielVorbei) playBtn.innerText = `▶️ ${erlaubteSekunden}s abspielen`;
+        if (skipBtn && !spielVorbei) {
+            skipBtn.innerText = versuch < 4 ? `⏭️ +1s Skip` : `🏳️ Aufgeben`;
+        }
+    }
+
+    async function ladeNeuenSong() {
+        clearTimeout(stopTimer);
+        cancelAnimationFrame(animFrame);
+        songPlayer.pause();
+
+        let verfuegbareSongs = songs.filter(s => !gespielteSongs.includes(s.id));
+        if (verfuegbareSongs.length === 0) {
+            gespielteSongs = [];
+            verfuegbareSongs = songs;
+        }
+
+        aktuellerSong = verfuegbareSongs[Math.floor(Math.random() * verfuegbareSongs.length)];
+        gespielteSongs.push(aktuellerSong.id);
+        localStorage.setItem('songs_used', JSON.stringify(gespielteSongs));
+
+        versuch = 0;
+        erlaubteSekunden = 1;
+        spielVorbei = false;
+        baueBoard();
+        updateZeitLeiste();
+
+        if (playBar) playBar.style.width = "0%";
+        if (inputEl) {
+            inputEl.value = "";
+            inputEl.disabled = false;
+        }
+        if (playBtn) {
+            playBtn.disabled = true;
+            playBtn.innerText = "⏳ Lade Song...";
+        }
+
+        try {
+            const url = `https://apple.com{encodeURIComponent(aktuellerSong.suchbegriff)}&media=music&entity=song&limit=1`;
+            const antwort = await fetch(url);
+            const daten = await antwort.json();
+
+            if (daten.results && daten.results.length > 0 && daten.results[0].previewUrl) {
+                songPlayer.src = daten.results[0].previewUrl;
+                if (playBtn) {
+                    playBtn.disabled = false;
+                    playBtn.innerText = `▶️ 1s abspielen`;
+                }
+            } else {
+                ladeNeuenSong();
+            }
+        } catch (e) {
+            if (statusEl) statusEl.innerText = "⚠️ Fehler beim Laden der Musik-API.";
+        }
+    }
+
+    // Spielt exakt für "erlaubteSekunden" (1s bis 5s) ab!
+    function spieleAusschnitt() {
+        if (!songPlayer.src) return;
+        clearTimeout(stopTimer);
+        cancelAnimationFrame(animFrame);
+
+        songPlayer.currentTime = 0;
+        songPlayer.play().then(() => {
+            const dauerMs = spielVorbei ? 15000 : erlaubteSekunden * 1000;
+            const startZeit = performance.now();
+
+            function animiereBalken(jetzt) {
+                const vergangen = (jetzt - startZeit) / 1000;
+                const prozent = Math.min((vergangen / 5) * 100, erlaubteSekunden * 20);
+                if (playBar && !spielVorbei) playBar.style.width = `${prozent}%`;
+
+                if (vergangen < erlaubteSekunden && !songPlayer.paused && !spielVorbei) {
+                    animFrame = requestAnimationFrame(animiereBalken);
+                }
+            }
+            animFrame = requestAnimationFrame(animiereBalken);
+
+            stopTimer = setTimeout(() => {
+                songPlayer.pause();
+                songPlayer.currentTime = 0;
+                if (playBar && !spielVorbei) playBar.style.width = "0%";
+            }, dauerMs);
+        }).catch(() => {
+            if (statusEl) statusEl.innerText = "⚠️ Bitte nochmal auf Play tippen!";
+        });
+    }
+
+    function verarbeiteVersuch(istSkip) {
+        if (spielVorbei || !aktuellerSong) return;
+
+        const eingabe = inputEl.value.trim();
+        if (!istSkip && !eingabe) return;
+
+        const row = document.getElementById(`h-row-${versuch}`);
+        row.classList.remove('aktiv');
+        inputEl.value = "";
+
+        // 1. FALL: SKIP (+1 Sekunde freischalten)
+        if (istSkip) {
+            row.classList.add('skip');
+            row.innerHTML = `<span>⏭️ ÜBERSPRUNGEN</span><span>+${versuch < 4 ? '1s' : ''}</span>`;
+            naechsterSchritt(false);
+            return;
+        }
+
+        // 2. FALL: RICHTIG ERRATEN!
+        if (aktuellerSong.akzeptiert.includes(eingabe.toLowerCase())) {
+            row.classList.add('richtig');
+            row.innerHTML = `<span>🎉 ${eingabe.toUpperCase()}</span><span>✅</span>`;
+            beendeHeardle(true);
+            return;
+        }
+
+        // 3. FALL: FALSCH GERATEN (+1 Sekunde freischalten)
+        row.classList.add('falsch');
+        row.innerHTML = `<span>❌ ${eingabe}</span><span>+${versuch < 4 ? '1s' : ''}</span>`;
+        naechsterSchritt(false);
+    }
+
+    function naechsterSchritt() {
+        versuch++;
+        if (versuch >= 5) {
+            beendeHeardle(false);
+        } else {
+            erlaubteSekunden = versuch + 1; // 2s, 3s, 4s, 5s
+            const naechsteRow = document.getElementById(`h-row-${versuch}`);
+            if (naechsteRow) naechsteRow.classList.add('aktiv');
+            updateZeitLeiste();
+            statusEl.innerText = `Jetzt sind ${erlaubteSekunden} Sekunden freigeschaltet! 🎧`;
+        }
+    }
+
+    function beendeHeardle(gewonnen) {
+        spielVorbei = true;
+        inputEl.disabled = true;
+        erlaubteSekunden = 5;
+        if (unlockedBar) unlockedBar.style.width = "100%";
+
+        if (gewonnen) {
+            statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🏆 Erraten in ${versuch + 1} Versuch(en)! Es war <b>${aktuellerSong.anzeige}</b>! +1 Flamme! 🔥</span>`;
+            if (typeof registerDailyWin === "function") registerDailyWin();
+        } else {
+            statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider nicht erraten! ❌</span> Es war <b>${aktuellerSong.anzeige}</b>.`;
+        }
+
+        if (playBtn) playBtn.innerText = "🎶 Ganzen Ausschnitt hören";
+        if (skipBtn) skipBtn.style.display = "none";
+        if (checkBtn) {
+            checkBtn.innerText = "🔄 Nächster Song";
+            checkBtn.onclick = () => {
+                if (skipBtn) skipBtn.style.display = "block";
+                checkBtn.innerText = "Absenden";
+                checkBtn.onclick = () => verarbeiteVersuch(false);
+                ladeNeuenSong();
+            };
+        }
+    }
+
+    if (playBtn)  playBtn.onclick  = spieleAusschnitt;
+    if (skipBtn)  skipBtn.onclick  = () => verarbeiteVersuch(true);
+    if (checkBtn) checkBtn.onclick = () => verarbeiteVersuch(false);
+    if (inputEl) {
+        inputEl.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') verarbeiteVersuch(false);
+        });
+    }
+
+    ladeNeuenSong();
+}
+
 
     let aktuellerIndex = Math.floor(Math.random() * songs.length);
     let punkte = 0;
