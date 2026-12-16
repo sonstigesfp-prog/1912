@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ordne es! - Birthday Girl</title>
-    <link rel="stylesheet" href="style.css?v=46">
+    <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 <div class="container">
@@ -15,17 +15,18 @@
     </nav>
 
     <div class="game-box">
-          <div class="game-box">
         <h3>Ordne mich !🧮</h3>
         <details class="anleitung-box">
-    <summary>Ria erklärt! Ja kostenlose </summary>
-            <p> Was glaubst du in welcher Rheinenfolge sie stehen. Ordne sie richtig ein</p>
+            <summary>Ria erklärt! Ja kostenlose</summary>
+            <p>Was glaubst du, in welcher Reihenfolge sie stehen? Ordne sie richtig ein!</p>
         </details>
 
-        <!-- HIER ERSCHEINEN DIE SORTIERBAREN KARTEN -->
+       
+        <p id="sort-frage" style="font-size: 0.95rem; font-weight: bold; margin: 12px 0;">Lade Aufgabe...</p>
+
+     
         <div id="sort-list" class="sort-list"></div>
 
-        <!-- PRÜFEN- & WEITER-BUTTON -->
         <button class="game-btn" id="sort-check-btn" style="width: 100%; margin: 14px 0 0 0; background: #F08080; font-weight: bold;">
             Reihenfolge prüfen
         </button>
@@ -34,8 +35,7 @@
     </div>
 </div>
 
-<!-- Eigene Skript-Datei, damit nichts anderes blockiert wird: -->
-  <script src="daten/ordnen.js"></script>    
-<script src="script.js"></script>
+<script src="daten/ordnen.js?v=50"></script>    
+<script src="script.js?v=50"></script>
 </body>
 </html>
