@@ -551,6 +551,109 @@ html, body {
     opacity: 0.9;
 }
 /* =========================================
+   SONNTAG: HEARDLE (MUSIC-WORDLE DESIGN)
+   ========================================= */
+.heardle-board {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.heardle-row {
+    height: 38px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    color: #fff;
+    transition: all 0.25s ease;
+}
+
+.heardle-row.aktiv {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.heardle-row.falsch {
+    background: rgba(230, 57, 70, 0.55);
+    border-color: #ff4d4d;
+}
+
+.heardle-row.skip {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.2);
+    opacity: 0.75;
+}
+
+.heardle-row.richtig {
+    background: #2a9d8f;
+    border-color: #4dff88;
+}
+
+/* Zeit-Leiste (1s bis 5s) */
+.heardle-progress-wrap {
+    margin: 10px 0 14px 0;
+}
+
+.heardle-segments {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    opacity: 0.8;
+    padding: 0 4px 4px 4px;
+}
+
+.heardle-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.heardle-unlocked-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.28);
+    transition: width 0.3s ease;
+}
+
+.heardle-play-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #4dff88;
+    border-radius: 8px;
+}
+
+.heardle-play-btn {
+    background: linear-gradient(45deg, #F08080, #ff85a2);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(240, 128, 128, 0.4);
+    transition: transform 0.15s;
+}
+
+.heardle-play-btn:active {
+    transform: scale(0.95);
+}
+
+/* =========================================
    FAMILIEN-DUELL BOARD
    ========================================= */
 .fd-board {
