@@ -196,8 +196,8 @@ const moArea = document.getElementById('mo-area');
 if (moArea) {
     let richtigCount = 0;
     function neueMatheAufgabe() {
-        const a = Math.floor(Math.random() * 150) + 1;
-        const b = Math.floor(Math.random() * 150) + 1;
+        const a = Math.floor(Math.random() * 100) + 1;
+        const b = Math.floor(Math.random() * 100) + 1;
         const loesung = a + b;
         moArea.innerHTML = `<span style="font-size:1.2rem; margin-right:8px;">${a} + ${b} =</span>
             <input type="number" id="mo-in" class="game-input">
