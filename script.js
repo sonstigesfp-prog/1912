@@ -595,9 +595,8 @@ if (songPlayer) {
 // ==========================================
 const fdBoard = document.getElementById('fd-board');
 if (fdBoard) {
-    // Hier kannst du jederzeit eigene Fragen & Top-5-Antworten (Summe = 100) ergänzen!
-
-      let aktuelleRunde = null;
+    let aktuelleRunde = null;
+    let gespielteDuellFragen = []; // Merkt sich alle bereits gestellten Fragen
     let zeitUebrig = 60;
     let timerInterval = null;
     let gesamtPunkte = 0;
@@ -612,14 +611,20 @@ if (fdBoard) {
     const statusEl = document.getElementById('fd-status');
 
     function starteNeueRunde() {
-        // Alten Timer stoppen, falls noch einer läuft
         clearInterval(timerInterval);
 
-        let neueRunde;
-        do {
-            neueRunde = duellFragen[Math.floor(Math.random() * duellFragen.length)];
-        } while (neueRunde === aktuelleRunde && duellFragen.length > 1);
-        aktuelleRunde = neueRunde;
+        // 1. Nur die Fragen herausfiltern, die noch NICHT gespielt wurden
+        let verfuegbareFragen = duellFragen.filter(f => !gespielteDuellFragen.includes(f));
+
+        // 2. Wenn alle Fragen einmal dran waren: Speicher wieder leeren
+        if (verfuegbareFragen.length === 0) {
+            gespielteDuellFragen = [];
+            verfuegbareFragen = duellFragen;
+        }
+
+        // 3. Zufällige Frage aus den übrig gebliebenen wählen & merken
+        aktuelleRunde = verfuegbareFragen[Math.floor(Math.random() * verfuegbareFragen.length)];
+        gespielteDuellFragen.push(aktuelleRunde);
 
         zeitUebrig = 60;
         gesamtPunkte = 0;
@@ -655,7 +660,6 @@ if (fdBoard) {
         if (!timerEl) return;
         const anzeigeZeit = Math.max(0, zeitUebrig);
         timerEl.innerText = `⏳ Zeit: ${anzeigeZeit}s`;
-        // Färbt die Uhr rot, wenn unter 15 Sekunden übrig sind
         timerEl.style.color = anzeigeZeit <= 15 ? "#ff4d4d" : "#ffd700";
     }
 
@@ -664,7 +668,7 @@ if (fdBoard) {
         rundeVorbei = true;
         clearInterval(timerInterval);
         inputEl.disabled = true;
-        zeichneBoard(true); // Deckt alle fehlenden Antworten auf
+        zeichneBoard(true);
 
         if (gesamtPunkte >= 60) {
             statusEl.innerHTML = `${grundText}<br><span style="color:#4dff88; font-weight:bold;">🏆 Stark! Du hast ${gesamtPunkte} von 100 Punkten geholt! +1 Flamme! 🔥</span>`;
@@ -725,12 +729,10 @@ if (fdBoard) {
             statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">✅ Top-Antwort! +${gewonnenePunkte} Punkte!</span>`;
             zeichneBoard(false);
 
-            // Wenn alle 5 erraten wurden, Runde sofort gewinnen
             if (aufgedeckt.every(val => val === true)) {
                 beendeRunde(`🎉 Alle 5 Antworten in Rekordzeit gefunden!`);
             }
         } else {
-            // 5 Sekunden Zeitstrafe bei falscher Antwort!
             zeitUebrig -= 5;
             updateTimerUI();
             statusEl.innerHTML = `<span style="color:#ff4d4d; font-weight:bold;">❌ Falsch! -5 Sekunden Strafe! ⏳</span>`;
