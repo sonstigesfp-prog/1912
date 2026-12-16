@@ -462,7 +462,7 @@ if (wordleBoard) {
     });
 }
 
-// --- 7. SONNTAG: GUESS THE SONG ---
+
 // --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT API) ---
 const heardleBoard = document.getElementById('heardle-board');
 if (heardleBoard) {
@@ -555,7 +555,8 @@ if (heardleBoard) {
             playBtn.innerText = "⏳ Lade Song...";
         }
 
-        try {
+                try {
+            // DIE RICHTIGE ITUNES-SUCHADRESSE:
             const url = `https://apple.com{encodeURIComponent(aktuellerSong.suchbegriff)}&media=music&entity=song&limit=1`;
             const antwort = await fetch(url);
             const daten = await antwort.json();
@@ -567,12 +568,19 @@ if (heardleBoard) {
                     playBtn.innerText = `▶️ 1s abspielen`;
                 }
             } else {
+                // Falls genau dieser Song bei Apple keine Hörprobe hat, automatisch nächsten laden
+                console.warn("Keine Hörprobe gefunden für:", aktuellerSong.anzeige);
                 ladeNeuenSong();
             }
         } catch (e) {
-            if (statusEl) statusEl.innerText = "⚠️ Fehler beim Laden der Musik-API.";
+            if (statusEl) statusEl.innerText = "⚠️ Verbindung zur Musik-API fehlgeschlagen.";
+            if (playBtn) {
+                playBtn.disabled = false;
+                playBtn.innerText = "🔄 Nochmal versuchen";
+                playBtn.onclick = ladeNeuenSong;
+            }
         }
-    }
+
 
     // Spielt exakt für "erlaubteSekunden" (1s bis 5s) ab!
     function spieleAusschnitt() {
