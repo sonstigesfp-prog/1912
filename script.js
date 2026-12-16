@@ -747,3 +747,155 @@ if (fdBoard) {
 
     starteNeueRunde();
 }
+
+// ==========================================
+// ORDNE ES! - DRAG & DROP SORTIERSPIEL
+// ==========================================
+const listEl = document.getElementById('sort-list');
+if (listEl) {
+    let aktuelleRunde = null;
+    let aktuelleReihenfolge = [];
+    let rundeGeloest = false;
+
+    const frageEl   = document.getElementById('sort-frage');
+    const checkBtn  = document.getElementById('sort-check-btn');
+    const statusEl  = document.getElementById('sort-status');
+
+    function ladeSortierRunde() {
+        let neueRunde;
+        do {
+            neueRunde = sortierRunden[Math.floor(Math.random() * sortierRunden.length)];
+        } while (neueRunde === aktuelleRunde && sortierRunden.length > 1);
+
+        aktuelleRunde = neueRunde;
+        rundeGeloest = false;
+
+        if (frageEl) frageEl.innerText = aktuelleRunde.titel;
+        statusEl.innerText = "Ziehe die Karten an die richtige Position! 🦉";
+        checkBtn.innerText = "Reihenfolge prüfen";
+
+        do {
+            aktuelleReihenfolge = [...aktuelleRunde.elemente].sort(() => Math.random() - 0.5);
+        } while (istReihenfolgeRichtig());
+
+        zeichneListe(false);
+    }
+
+    function istReihenfolgeRichtig() {
+        return aktuelleReihenfolge.every((item, idx) => item.name === aktuelleRunde.elemente[idx].name);
+    }
+
+    function zeichneListe(mitAufloesung) {
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        aktuelleReihenfolge.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'sort-item';
+            div.dataset.index = index;
+
+            if (mitAufloesung) {
+                const istKorrekt = item.name === aktuelleRunde.elemente[index].name;
+                div.classList.add(istKorrekt ? 'richtig' : 'falsch');
+                div.innerHTML = `
+                    <span>${index + 1}. ${item.name}</span>
+                    <span style="font-size: 0.85rem; opacity: 0.9;">(${item.info}) ${istKorrekt ? '✅' : '❌'}</span>
+                `;
+            } else {
+                div.innerHTML = `
+                    <span>☰ ${item.name}</span>
+                    <div class="sort-arrows">
+                        <button class="arrow-btn" onclick="verschiebeKarte(${index}, -1)" ${index === 0 ? 'disabled style="opacity:0.3;"' : ''}>⬆️</button>
+                        <button class="arrow-btn" onclick="verschiebeKarte(${index}, 1)" ${index === aktuelleReihenfolge.length - 1 ? 'disabled style="opacity:0.3;"' : ''}>⬇️</button>
+                    </div>
+                `;
+                aktiviereTouchDrag(div, index);
+            }
+
+            listEl.appendChild(div);
+        });
+    }
+
+    window.verschiebeKarte = function(index, richtung) {
+        if (rundeGeloest) return;
+        const zielIndex = index + richtung;
+        if (zielIndex < 0 || zielIndex >= aktuelleReihenfolge.length) return;
+
+        const temp = aktuelleReihenfolge[index];
+        aktuelleReihenfolge[index] = aktuelleReihenfolge[zielIndex];
+        aktuelleReihenfolge[zielIndex] = temp;
+
+        zeichneListe(false);
+    };
+
+    function aktiviereTouchDrag(element, startIndex) {
+        element.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.arrow-btn') || rundeGeloest) return;
+
+            element.classList.add('dragging');
+            element.setPointerCapture(e.pointerId);
+
+            const onPointerMove = (moveEvent) => {
+                const karten = [...listEl.querySelectorAll('.sort-item')];
+                karten.forEach((karte, zielIndex) => {
+                    if (zielIndex === startIndex) return;
+                    const rect = karte.getBoundingClientRect();
+                    const mitteY = rect.top + rect.height / 2;
+
+                    if ((startIndex < zielIndex && moveEvent.clientY > mitteY) ||
+                        (startIndex > zielIndex && moveEvent.clientY < mitteY)) {
+                        
+                        const bewegt = aktuelleReihenfolge.splice(startIndex, 1)[0];
+                        aktuelleReihenfolge.splice(zielIndex, 0, bewegt);
+                        startIndex = zielIndex;
+                        zeichneListe(false);
+                        
+                        const neueKarte = listEl.querySelectorAll('.sort-item')[startIndex];
+                        if (neueKarte) neueKarte.classList.add('dragging');
+                    }
+                });
+            };
+
+            const onPointerUp = () => {
+                element.classList.remove('dragging');
+                listEl.querySelectorAll('.sort-item').forEach(k => k.classList.remove('dragging'));
+                window.removeEventListener('pointermove', onPointerMove);
+                window.removeEventListener('pointerup', onPointerUp);
+            };
+
+            window.addEventListener('pointermove', onPointerMove);
+            window.addEventListener('pointerup', onPointerUp);
+        });
+    }
+
+    if (checkBtn) {
+        checkBtn.onclick = () => {
+            if (rundeGeloest) {
+                ladeSortierRunde();
+                return;
+            }
+
+            const alleRichtig = istReihenfolgeRichtig();
+            zeichneListe(true);
+
+            if (alleRichtig) {
+                rundeGeloest = true;
+                statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🎉 Perfekt sortiert! Alles in der richtigen Reihenfolge!</span>`;
+                checkBtn.innerText = "🔄 Nächste Sortier-Runde";
+            } else {
+                statusEl.innerHTML = `<span style="color:#ff4d4d; font-weight:bold;">Noch nicht ganz! ❌</span> Rote Karten sind am falschen Platz.`;
+                checkBtn.innerText = "Nochmal sortieren";
+                setTimeout(() => {
+                    if (!rundeGeloest) {
+                        zeichneListe(false);
+                        checkBtn.innerText = "Reihenfolge prüfen";
+                    }
+                }, 2200);
+            }
+        };
+    }
+
+    ladeSortierRunde();
+}
+
+
