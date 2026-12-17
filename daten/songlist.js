@@ -4,12 +4,12 @@ const songListe = [
     "aespa - Supernova",
     "Cravity - Awake",
     "Monsta X - Rush Hour",
-    "ILLIT - Magnetic",
+    "ILLIT - Its me",
     "IVE - Baddie",
     "NEXZ - Saucin",
-    "NiziU - Step and a step",
+    "NiziU - heartis",
     "BABYMONSTER - SHEESH",
     "TWICE - What is Love?",
-    "Xdinary Heroes - Happy Death Day"
+    "Xdinary Heroes - Supernatural"
    
 ];
