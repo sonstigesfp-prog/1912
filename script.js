@@ -555,7 +555,7 @@ if (heardleBoard) {
         }
 
         try {
-            const url = "https://apple.com" + encodeURIComponent(aktuellerSong.suchbegriff) + "&media=music&entity=song&limit=1";
+           const url = `https://itunes.apple.com/search?term=${encodeURIComponent(aktuellerSong.suchbegriff)}&media=music&entity=song&limit=1`;
             const antwort = await fetch(url);
             const daten = await antwort.json();
 
