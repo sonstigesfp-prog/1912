@@ -504,7 +504,6 @@ if (heardleBoard) {
     const unlockedBar = document.getElementById('heardle-unlocked-bar');
     const playBar     = document.getElementById('heardle-play-bar');
 
-    // Baut die 5 Wordle-Reihen auf
     function baueBoard() {
         heardleBoard.innerHTML = "";
         for (let i = 0; i < 5; i++) {
@@ -555,9 +554,8 @@ if (heardleBoard) {
             playBtn.innerText = "⏳ Lade Song...";
         }
 
-                try {
-            // DIE RICHTIGE ITUNES-SUCHADRESSE:
-            const url = `https://apple.com{encodeURIComponent(aktuellerSong.suchbegriff)}&media=music&entity=song&limit=1`;
+        try {
+            const url = "https://apple.com" + encodeURIComponent(aktuellerSong.suchbegriff) + "&media=music&entity=song&limit=1";
             const antwort = await fetch(url);
             const daten = await antwort.json();
 
@@ -566,10 +564,9 @@ if (heardleBoard) {
                 if (playBtn) {
                     playBtn.disabled = false;
                     playBtn.innerText = `▶️ 1s abspielen`;
+                    playBtn.onclick = spieleAusschnitt;
                 }
             } else {
-                // Falls genau dieser Song bei Apple keine Hörprobe hat, automatisch nächsten laden
-                console.warn("Keine Hörprobe gefunden für:", aktuellerSong.anzeige);
                 ladeNeuenSong();
             }
         } catch (e) {
@@ -580,9 +577,8 @@ if (heardleBoard) {
                 playBtn.onclick = ladeNeuenSong;
             }
         }
+    }
 
-
-    // Spielt exakt für "erlaubteSekunden" (1s bis 5s) ab!
     function spieleAusschnitt() {
         if (!songPlayer.src) return;
         clearTimeout(stopTimer);
@@ -624,15 +620,13 @@ if (heardleBoard) {
         row.classList.remove('aktiv');
         inputEl.value = "";
 
-        // 1. FALL: SKIP (+1 Sekunde freischalten)
         if (istSkip) {
             row.classList.add('skip');
             row.innerHTML = `<span>⏭️ ÜBERSPRUNGEN</span><span>+${versuch < 4 ? '1s' : ''}</span>`;
-            naechsterSchritt(false);
+            naechsterSchritt();
             return;
         }
 
-        // 2. FALL: RICHTIG ERRATEN!
         if (aktuellerSong.akzeptiert.includes(eingabe.toLowerCase())) {
             row.classList.add('richtig');
             row.innerHTML = `<span>🎉 ${eingabe.toUpperCase()}</span><span>✅</span>`;
@@ -640,10 +634,9 @@ if (heardleBoard) {
             return;
         }
 
-        // 3. FALL: FALSCH GERATEN (+1 Sekunde freischalten)
         row.classList.add('falsch');
         row.innerHTML = `<span>❌ ${eingabe}</span><span>+${versuch < 4 ? '1s' : ''}</span>`;
-        naechsterSchritt(false);
+        naechsterSchritt();
     }
 
     function naechsterSchritt() {
@@ -651,7 +644,7 @@ if (heardleBoard) {
         if (versuch >= 5) {
             beendeHeardle(false);
         } else {
-            erlaubteSekunden = versuch + 1; // 2s, 3s, 4s, 5s
+            erlaubteSekunden = versuch + 1;
             const naechsteRow = document.getElementById(`h-row-${versuch}`);
             if (naechsteRow) naechsteRow.classList.add('aktiv');
             updateZeitLeiste();
@@ -697,68 +690,6 @@ if (heardleBoard) {
     ladeNeuenSong();
 }
 
-
-    let aktuellerIndex = Math.floor(Math.random() * songs.length);
-    let punkte = 0;
-
-    const playBtn = document.getElementById('play-song-btn');
-    const inputEl = document.getElementById('song-input');
-    const checkBtn = document.getElementById('song-check-btn');
-    const statusEl = document.getElementById('song-status');
-
-    function ladeSong() {
-        const s = songs[aktuellerIndex];
-        songPlayer.src = s.datei;
-        playBtn.innerText = "▶️ Song abspielen";
-        if (inputEl) inputEl.value = "";
-    }
-
-    playBtn.onclick = () => {
-        if (songPlayer.paused) {
-            songPlayer.play();
-            playBtn.innerText = "⏸️ Pause";
-        } else {
-            songPlayer.pause();
-            playBtn.innerText = "▶️ Weiterhören";
-        }
-    };
-
-    function pruefeEingabe() {
-        const tipp = inputEl.value.trim().toLowerCase();
-        if (!tipp) return;
-
-        songPlayer.pause();
-        const s = songs[aktuellerIndex];
-
-        if (s.akzeptiert.includes(tipp)) {
-            punkte++;
-            if (punkte >= 3) {
-                statusEl.innerHTML = `<span style="color:#4dff88; font-weight:bold;">🎉 3/3 Songs erraten! +1 Flamme! 🔥</span>`;
-                registerDailyWin();
-                punkte = 0;
-            } else {
-                statusEl.innerHTML = `Richtig! Es war <b>${s.anzeige}</b> 🎶 (${punkte} / 3 geschafft)`;
-            }
-        } else {
-            statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider falsch! ❌</span> Es war <b>${s.anzeige}</b>.`;
-        }
-
-        let naechsterIndex;
-            do {
-                naechsterIndex = Math.floor(Math.random() * songs.length);
-                } while (naechsterIndex === aktuellerIndex && songs.length > 1);
-        setTimeout(ladeSong, 2000);
-    }
-
-    if (checkBtn) checkBtn.onclick = pruefeEingabe;
-    if (inputEl) {
-        inputEl.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') pruefeEingabe();
-        });
-    }
-
-    ladeSong();
-}
 // ==========================================
 // EXTRA-SEITE: FAMILIEN-DUELL
 // ==========================================
