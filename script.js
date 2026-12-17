@@ -541,7 +541,8 @@ if (heardleBoard) {
                 reject(new Error("Deezer API nicht erreichbar"));
             };
 
-                       script.src = "https://deezer.com" + encodeURIComponent(suchtext) + "&limit=1&output=jsonp&callback=" + callbackName;
+                       script.src = script.src = "https://api." + "deezer.com" + encodeURIComponent(suchtext) + "&limit=1&output=jsonp&callback=" + callbackName;
+
             document.body.appendChild(script);
         });
     }
