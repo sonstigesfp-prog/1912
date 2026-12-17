@@ -463,10 +463,10 @@ if (wordleBoard) {
 }
 
 
-// --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT EIGENEN MP3s) ---
+// --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT DEEZER API) ---
 const heardleBoard = document.getElementById('heardle-board');
 if (heardleBoard) {
-    // Greift auf "songListe" aus daten/songs.js zu und verknüpft song1.mp3, song2.mp3, ...
+    // Greift auf "songListe" aus daten/songs.js zu!
     const songs = songListe.map((eintrag, index) => {
         const teile = eintrag.split(" - ");
         const kuenstler = teile[0].toLowerCase().trim();
@@ -475,7 +475,7 @@ if (heardleBoard) {
 
         return {
             id: index,
-            datei: `song${index + 1}.mp3`, // Lädt song1.mp3, song2.mp3, ...
+            suchbegriff: eintrag.replace(" - ", " "),
             anzeige: eintrag,
             akzeptiert: [
                 titel,
@@ -523,7 +523,31 @@ if (heardleBoard) {
         }
     }
 
-    function ladeNeuenSong() {
+    // Hilfsfunktion, um Deezer ohne CORS-Blockade abzufragen (JSONP)
+    function sucheAufDeezer(suchtext) {
+        return new Promise((resolve, reject) => {
+            const callbackName = 'deezer_cb_' + Math.floor(Math.random() * 1000000);
+            const script = document.createElement('script');
+
+            window[callbackName] = function(daten) {
+                delete window[callbackName];
+                document.body.removeChild(script);
+                resolve(daten);
+            };
+
+            script.onerror = function() {
+                delete window[callbackName];
+                document.body.removeChild(script);
+                reject(new Error("Deezer API nicht erreichbar"));
+            };
+
+            script.src = "https://api." + "deezer.com" + encodeURIComponent(suchtext) + "&limit=1&output=jsonp&callback=" + callbackName;
+
+            document.body.appendChild(script);
+        });
+    }
+
+    async function ladeNeuenSong() {
         clearTimeout(stopTimer);
         cancelAnimationFrame(animFrame);
         songPlayer.pause();
@@ -544,18 +568,37 @@ if (heardleBoard) {
         baueBoard();
         updateZeitLeiste();
 
-        // Eigene MP3-Datei direkt laden
-        songPlayer.src = aktuellerSong.datei;
-
         if (playBar) playBar.style.width = "0%";
         if (inputEl) {
             inputEl.value = "";
             inputEl.disabled = false;
         }
         if (playBtn) {
-            playBtn.disabled = false;
-            playBtn.innerText = `▶️ 1s abspielen`;
-            playBtn.onclick = spieleAusschnitt;
+            playBtn.disabled = true;
+            playBtn.innerText = "⏳ Lade von Deezer...";
+        }
+
+        try {
+            const daten = await sucheAufDeezer(aktuellerSong.suchbegriff);
+
+            if (daten.data && daten.data.length > 0 && daten.data[0].preview) {
+                songPlayer.src = daten.data[0].preview;
+                if (playBtn) {
+                    playBtn.disabled = false;
+                    playBtn.innerText = `▶️ 1s abspielen`;
+                    playBtn.onclick = spieleAusschnitt;
+                }
+            } else {
+                // Falls kein Treffer gefunden wurde, nächsten Song probieren
+                ladeNeuenSong();
+            }
+        } catch (e) {
+            if (statusEl) statusEl.innerText = "⚠️ Verbindung zu Deezer fehlgeschlagen.";
+            if (playBtn) {
+                playBtn.disabled = false;
+                playBtn.innerText = "🔄 Nochmal versuchen";
+                playBtn.onclick = ladeNeuenSong;
+            }
         }
     }
 
@@ -586,7 +629,7 @@ if (heardleBoard) {
                 if (playBar && !spielVorbei) playBar.style.width = "0%";
             }, dauerMs);
         }).catch(() => {
-            if (statusEl) statusEl.innerHTML = `<span style="color:#ff4d4d;">⚠️ Datei <b>${aktuellerSong.datei}</b> nicht gefunden!</span>`;
+            if (statusEl) statusEl.innerText = "⚠️ Bitte nochmal auf Play tippen!";
         });
     }
 
@@ -645,7 +688,7 @@ if (heardleBoard) {
             statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider nicht erraten! ❌</span> Es war <b>${aktuellerSong.anzeige}</b>.`;
         }
 
-        if (playBtn) playBtn.innerText = "🎶 Längeren Ausschnitt hören";
+        if (playBtn) playBtn.innerText = "🎶 Ganzen Ausschnitt hören";
         if (skipBtn) skipBtn.style.display = "none";
         if (checkBtn) {
             checkBtn.innerText = "🔄 Nächster Song";
