@@ -10,8 +10,6 @@ const songListe = [
     "NiziU - Step and a step",
     "BABYMONSTER - SHEESH",
     "TWICE - What is Love?",
-    "Xdinary Heroes - Happy Death Day",
-    "Jung Kook - Seven",
-    "BTS - Dynamite",
-    "BLACKPINK - Pink Venom"
+    "Xdinary Heroes - Happy Death Day"
+   
 ];
