@@ -463,10 +463,11 @@ if (wordleBoard) {
 }
 
 
-// --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT API) ---
+// --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT EIGENEN MP3s) ---
+
 const heardleBoard = document.getElementById('heardle-board');
 if (heardleBoard) {
-    // Greift auf "songListe" aus daten/songs.js zu!
+    // Greift auf "songListe" aus daten/songs.js zu und verknüpft song1.mp3, song2.mp3, ...
     const songs = songListe.map((eintrag, index) => {
         const teile = eintrag.split(" - ");
         const kuenstler = teile[0].toLowerCase().trim();
@@ -475,7 +476,7 @@ if (heardleBoard) {
 
         return {
             id: index,
-            suchbegriff: eintrag.replace(" - ", " "),
+            datei: `song${index + 1}.mp3`, // Lädt song1.mp3, song2.mp3, ...
             anzeige: eintrag,
             akzeptiert: [
                 titel,
@@ -523,7 +524,7 @@ if (heardleBoard) {
         }
     }
 
-    async function ladeNeuenSong() {
+    function ladeNeuenSong() {
         clearTimeout(stopTimer);
         cancelAnimationFrame(animFrame);
         songPlayer.pause();
@@ -544,38 +545,18 @@ if (heardleBoard) {
         baueBoard();
         updateZeitLeiste();
 
+        // Eigene MP3-Datei direkt laden
+        songPlayer.src = aktuellerSong.datei;
+
         if (playBar) playBar.style.width = "0%";
         if (inputEl) {
             inputEl.value = "";
             inputEl.disabled = false;
         }
         if (playBtn) {
-            playBtn.disabled = true;
-            playBtn.innerText = "⏳ Lade Song...";
-        }
-
-        try {
-           const url = `https://itunes.apple.com/search?term=${encodeURIComponent(aktuellerSong.suchbegriff)}&media=music&entity=song&limit=1`;
-            const antwort = await fetch(url);
-            const daten = await antwort.json();
-
-            if (daten.results && daten.results.length > 0 && daten.results[0].previewUrl) {
-                songPlayer.src = daten.results[0].previewUrl;
-                if (playBtn) {
-                    playBtn.disabled = false;
-                    playBtn.innerText = `▶️ 1s abspielen`;
-                    playBtn.onclick = spieleAusschnitt;
-                }
-            } else {
-                ladeNeuenSong();
-            }
-        } catch (e) {
-            if (statusEl) statusEl.innerText = "⚠️ Verbindung zur Musik-API fehlgeschlagen.";
-            if (playBtn) {
-                playBtn.disabled = false;
-                playBtn.innerText = "🔄 Nochmal versuchen";
-                playBtn.onclick = ladeNeuenSong;
-            }
+            playBtn.disabled = false;
+            playBtn.innerText = `▶️ 1s abspielen`;
+            playBtn.onclick = spieleAusschnitt;
         }
     }
 
@@ -606,7 +587,7 @@ if (heardleBoard) {
                 if (playBar && !spielVorbei) playBar.style.width = "0%";
             }, dauerMs);
         }).catch(() => {
-            if (statusEl) statusEl.innerText = "⚠️ Bitte nochmal auf Play tippen!";
+            if (statusEl) statusEl.innerHTML = `<span style="color:#ff4d4d;">⚠️ Datei <b>${aktuellerSong.datei}</b> nicht gefunden!</span>`;
         });
     }
 
@@ -665,7 +646,7 @@ if (heardleBoard) {
             statusEl.innerHTML = `<span style="color:#ff4d4d;">Leider nicht erraten! ❌</span> Es war <b>${aktuellerSong.anzeige}</b>.`;
         }
 
-        if (playBtn) playBtn.innerText = "🎶 Ganzen Ausschnitt hören";
+        if (playBtn) playBtn.innerText = "🎶 Längeren Ausschnitt hören";
         if (skipBtn) skipBtn.style.display = "none";
         if (checkBtn) {
             checkBtn.innerText = "🔄 Nächster Song";
