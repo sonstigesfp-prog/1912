@@ -464,7 +464,6 @@ if (wordleBoard) {
 
 
 // --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT API) ---
-// --- 7. SONNTAG: HEARDLE (1s -> 5s MUSIC-WORDLE MIT DEEZER API) ---
 const heardleBoard = document.getElementById('heardle-board');
 if (heardleBoard) {
     // Greift auf "songListe" aus daten/songs.js zu!
@@ -542,7 +541,7 @@ if (heardleBoard) {
                 reject(new Error("Deezer API nicht erreichbar"));
             };
 
-            script.src = `https://deezer.com{encodeURIComponent(suchtext)}&limit=1&output=jsonp&callback=${callbackName}`;
+                       script.src = "https://deezer.com" + encodeURIComponent(suchtext) + "&limit=1&output=jsonp&callback=" + callbackName;
             document.body.appendChild(script);
         });
     }
