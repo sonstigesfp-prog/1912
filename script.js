@@ -40,7 +40,7 @@ if (datetimeEl) {
         "Revolution Day! Time to take over the world🎉",
         "Das Wochenende ist schon in Sicht, bleib dran! ☕",
         "Hoch die Hände, Wochenende",
-        "Genieße deinen Tag und mach das, was dich glücklich macht! ☀️"
+        "Happy Birthday ☀️"
     ];
 
     const wochentag = new Date().getDay();
