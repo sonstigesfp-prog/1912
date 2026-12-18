@@ -31,7 +31,41 @@
                 { name: "aespa", info: "Nov. 2020" },
                 { name: "ILLIT", info: "März 2024" }
             ]
+  },
+        {
+            titel: "Ordne diese K-Pop-Idol nach ihrem Geburtstag. (September edition)!",
+            hinweis: "⬆️ Oben = <b>älteste datum</b> | ⬇️ Unten = <b>Neuestes datum</b>",
+            elemente: [
+                { name: "Joy - Red Velevet", info: "03.09" },
+                { name: "Yungyu - 8Turn", info: "07.09" },
+                { name: "Yeonjun - TXT", info: "13.09" },
+                { name: "Han - Stray Kids ", info: "14.09" },
+                { name: "Chen - EXO", info: "21.09" }
+            ]
         },
+  {
+            titel: "Ordne diese K-Pop-Idol nach ihren Instafollowers. (stand:march)!",
+            hinweis: "⬆️ Oben = <b>most followed</b> | ⬇️ Unten = <b>least followed</b>",
+            elemente: [
+                { name: "Lisa - BP", info: "107M" },
+                { name: "Jennie - BP", info: "89.7M" },
+                { name: "Rose - BP", info: "84,5M" },
+                { name: "Jisoo -BP", info: "80,5M" },
+                { name: "V - BTS", info: "70,5M" }
+            ]
+        },  
+  {
+            titel: "Top watched Kdramason Netflix!",
+            hinweis: "⬆️ Oben = <b>Frühestes Debüt</b> | ⬇️ Unten = <b>Neuestes Debüt</b>",
+            elemente: [
+                { name: "Squid Game", info: "2,2B" },
+                { name: "Queen of Tears", info: "682.6M" },
+                { name: "All of Us Are Dead", info: "679.3M" },
+                { name: "Teach You a Lesson", info: "643.3M" },
+                { name: "King the Land", info: "630.2M" }
+            ]
+        },
+
         {
             titel: "Ordne diese Anime nach dem Start ihrer TV-Serie!",
             hinweis: "⬆️ Oben = <b>Ältester Anime</b> | ⬇️ Unten = <b>Neuester Anime</b>",
